@@ -375,6 +375,9 @@ a.icon-btn{color:inherit;text-decoration:none}
 .atable .nm{padding-left:0}
 .ana-tabs{position:relative}
 .atable td.when{white-space:normal}
+.lock-row{display:flex;margin-top:8px;padding:0}
+.lock-row[hidden]{display:none}
+.lock-row input{width:22px;height:22px;accent-color:var(--accent)}
 .range{margin:0;font-size:13px;color:var(--muted)}
 .brief p{margin:6px 0 0;font-size:15px;line-height:1.4}
 .gcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -526,6 +529,8 @@ const STORES = [
 ];
 const HOME_STORE = 'araz';
 const PAGE = 60;   // cards drawn per step in long lists
+/* set by the iPhone app before the page starts: {platform, version, post(message), ask(message) -> Promise} */
+const NATIVE = window.__mbNative || null;
 const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('demo');
 const DEMO_ROLE = new URLSearchParams(location.search).get('role') || 'owner';
 const OWNER_EMAIL = 'maksizyevv@gmail.com';
@@ -702,7 +707,7 @@ async function loadFirebase(){
   const [appM, authM, fsM] = await Promise.all([
     import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
   const app = appM.initializeApp(FIREBASE_CONFIG);
-  const auth = authM.getAuth(app);
+  const auth = NATIVE ? authM.initializeAuth(app, {persistence: [authM.indexedDBLocalPersistence, authM.browserLocalPersistence]}) : authM.getAuth(app);
   try { auth.languageCode = 'az'; } catch (e) {}
   let db;
   try { db = fsM.initializeFirestore(app, {localCache: fsM.persistentLocalCache({tabManager: fsM.persistentMultipleTabManager()})}); }
@@ -1269,6 +1274,7 @@ function route(){
 function localTheme(){ try { return localStorage.getItem('ky-theme-mine'); } catch (e) { return null; } }
 function applyTheme(){
   document.documentElement.dataset.theme = (!can.admin() && localTheme()) || S.settings.theme || 'nar';
+  if (!$('.scan-ov')) nativeBar();
   document.title = S.settings.title || APP_NAME;
   try { localStorage.setItem('ky-title', S.settings.title || APP_NAME); } catch (e) {}
   try { localStorage.setItem('ky-theme', document.documentElement.dataset.theme); } catch (e) {}
@@ -1293,17 +1299,19 @@ function renderGate(){
   if (S.gate === 'loading') { app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1><p>Yüklənir…</p></section>`; return; }
   if (S.gate === 'login') {
     app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1>
-      <p>Məhsulların kodu, şəkli və qiyməti bir yerdə. Davam etmək üçün daxil olun.</p>
-      <button class="btn wide" id="g-in"><span class="g-logo">${ICON.google}</span>Google ilə daxil ol</button>
-      <p class="or">və ya</p>
+      <p>Məhsulların kodu, şəkli və qiyməti bir yerdə. Girişi yalnız bazanın sahibi verir.</p>
+      ${NATIVE ? '' : `<button class="btn wide" id="g-in"><span class="g-logo">${ICON.google}</span>Google ilə daxil ol</button>
+      <p class="or">və ya</p>`}
       <form class="login-form" id="g-form" novalidate>
-        <input class="inp" id="g-email" type="email" placeholder="E-poçt" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <input class="inp" id="g-email" type="email" value="${esc(S.gateEmail || '')}" placeholder="E-poçt" autocomplete="username" autocapitalize="none" spellcheck="false">
         <input class="inp" id="g-pass" type="password" placeholder="Şifrə" autocomplete="current-password">
-        <button class="btn ghost wide" type="submit" id="g-sub">Şifrə ilə daxil ol</button>
+        <button class="btn ${NATIVE ? '' : 'ghost '}wide" type="submit" id="g-sub">${NATIVE ? 'Daxil ol' : 'Şifrə ilə daxil ol'}</button>
+        <button class="linkish" type="button" id="g-reset">Şifrəni unutdum</button>
       </form>
       ${S.gateMsg ? `<p class="note">${esc(S.gateMsg)}</p>` : ''}
       <p class="or"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a></p></section>`;
-    $('#g-in').onclick = signIn;
+    if ($('#g-in')) $('#g-in').onclick = signIn;
+    $('#g-reset').onclick = () => resetPassword($('#g-email').value.trim());
     $('#g-form').addEventListener('submit', ev => { ev.preventDefault(); signInEmail($('#g-email').value.trim(), $('#g-pass').value); });
     return;
   }
@@ -1820,6 +1828,16 @@ function bestCard(p, badge, soft, pct){
 }
 const pctOf = (mode, s) => Math.max(0, Math.min(100, Math.round(s * 100)));
 
+/* the strip behind the iPhone's clock takes the colour of what is on screen */
+function nativeBar(color){ if (NATIVE) NATIVE.post({action: 'bg', color: color || getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()}); }
+/* long press on the app's icon: "Skan" or "Bazar analizi" */
+if (NATIVE) window.__mbGo = what => {
+  if (what === 'analiz') { location.hash = '#analiz'; return; }
+  let n = 0; const t = setInterval(() => {
+    if (ready() && S.role) { clearInterval(t); if (!stack.length) openScanner(); }
+    else if (++n > 120) clearInterval(t);
+  }, 250);
+};
 function openScanner(){
   const node = el(`<div class="overlay scan-ov" role="dialog" aria-modal="true" aria-label="Skan">
     <div class="scan-top"><button class="icon-btn light" data-close aria-label="Bağla">${ICON.close}</button>
@@ -1841,7 +1859,8 @@ function openScanner(){
   drawChip();
   if (!embedder) getEmbedder().then(drawChip, drawChip);
   const stopCam = () => { stopped = true; clearTimeout(timer); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } };
-  node._onclose = stopCam;
+  node._onclose = () => { stopCam(); nativeBar(); };
+  nativeBar('#0E0A0C');
   node._onresume = () => { if (stream && stopped) { stopped = false; loop(); } };
   const isTop = () => stack[stack.length - 1] === node;
 
@@ -1853,7 +1872,7 @@ function openScanner(){
       video.srcObject = stream; await video.play().catch(() => {});
       stage.classList.add('live'); loop();
     } catch (e) {
-      noCam('Kameranı açmaq olmadı. Brauzerə kamera icazəsi verin, ya da «Şəkil çək» düyməsindən istifadə edin.');
+      noCam(NATIVE ? 'Kameraya icazə yoxdur. Telefonun Ayarlar › Məhsul Bazası bölməsində Kameranı açın, ya da «Qalereyadan» seçin.' : 'Kameranı açmaq olmadı. Brauzerə kamera icazəsi verin, ya da «Şəkil çək» düyməsindən istifadə edin.');
     }
   }
   function noCam(text){ stage.classList.remove('live'); msg.innerHTML = `${ICON.scan}<span>${esc(text)}</span>`; res.innerHTML = ''; }
@@ -1959,6 +1978,11 @@ function saveSettings(patch){
   S.settings = {...S.settings, ...patch}; renderShell();
   bg(Store.put('settings', 'app', S.settings));
 }
+/* in the iPhone app a file goes to the phone's share sheet */
+async function shareNative(blob, name){
+  const u = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+  NATIVE.post({action: 'share', name, data: u.slice(u.indexOf(',') + 1)});
+}
 function openSettings(){ return can.admin() ? openOwnerSettings() : openMemberSettings(); }
 function themeChips(current){
   return `<div class="chips" id="s-themes">${THEMES.map(t =>
@@ -1973,6 +1997,7 @@ const aiText = () => embedder ? 'Hazırdır. Skan telefonda işləyir, limitsizd
 function accountBlock(){
   return S.user
     ? `<div class="acct"><span>${esc(S.user.email || '')}<br><small>${esc(ROLE_LABEL[S.role] || '')}</small></span><button class="btn ghost" id="s-out" style="height:40px">Çıxış</button></div>
+      ${NATIVE ? '<label class="mem-ana lock-row" id="s-lockrow" hidden><input type="checkbox" id="s-lock"><span>Proqramı Face ID ilə kilidlə</span></label>' : ''}
       <p class="acct-links"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a>${S.role === 'owner' ? '' : '<button class="linkish danger" id="s-del">Hesabımı sil</button>'}</p>`
     : `<p class="store-state">Demo rejimi (${esc(ROLE_LABEL[S.role] || '')})</p>`;
 }
@@ -1980,6 +2005,12 @@ function bindAccount(sheet){
   const out = $('#s-out', sheet);
   if (out) out.onclick = async () => { if (await askConfirm('Hesabdan çıxılsın?', 'Çıxış')) { closeTop(); FBX.authM.signOut(FBX.auth); } };
   const del = $('#s-del', sheet); if (del) del.onclick = deleteAccount;
+  const row = $('#s-lockrow', sheet), box = $('#s-lock', sheet);
+  if (row && NATIVE) NATIVE.ask({action: 'lockGet'}).then(r => {
+    if (!r || !r.available) return;
+    row.hidden = false; box.checked = !!r.on; $('span', row).textContent = `Proqramı ${r.kind} ilə kilidlə`;
+    box.onchange = async () => { const a = await NATIVE.ask({action: 'lockSet', on: box.checked}); box.checked = !!(a && a.on); };
+  });
 }
 /* removes the person's sign-in and their place on the owner's list; Firebase allows it only shortly after signing in */
 async function deleteAccount(){
@@ -2115,7 +2146,9 @@ function openOwnerSettings(){
   $('#s-export', sheet).onclick = () => {
     const data = JSON.stringify({app: 'kod-yaddasim', v: 2, exportedAt: new Date().toISOString(), settings: S.settings, categories: S.cats,
       products: S.products.map(p => ({...p}))});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+    const file = new Blob([data], {type: 'application/json'});
+    if (NATIVE) { shareNative(file, 'mehsul-bazasi-' + new Date().toISOString().slice(0, 10) + '.json'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file);
     a.download = 'kod-yaddasim-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
@@ -2222,10 +2255,19 @@ function emailAuthMsg(e){
   return authMsg(e);
 }
 async function signInEmail(email, pass){
+  S.gateEmail = email;
   if (!email || !pass) { S.gateMsg = 'E-poçtu və şifrəni yazın.'; renderShell(); return; }
   const btn = $('#g-sub'); if (btn) { btn.disabled = true; btn.textContent = 'Yoxlanılır…'; }
   try { await FBX.authM.signInWithEmailAndPassword(FBX.auth, email, pass); }
   catch (e) { S.gateMsg = emailAuthMsg(e); renderShell(); }
+}
+/* the link comes by e-mail; the answer is the same whether or not such an account exists */
+async function resetPassword(email){
+  S.gateEmail = email;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { S.gateMsg = 'Əvvəlcə e-poçtunuzu yazın, sonra «Şifrəni unutdum» basın.'; renderShell(); return; }
+  try { await FBX.authM.sendPasswordResetEmail(FBX.auth, email); }
+  catch (e) { const c = String(e && e.code || ''); if (!/user-not-found|invalid-email/.test(c)) { S.gateMsg = emailAuthMsg(e); renderShell(); return; } }
+  S.gateMsg = 'Bu e-poçtla hesab varsa, şifrə qoymaq üçün link göndərildi. Spam qovluğuna da baxın.'; renderShell();
 }
 async function signIn(){
   const {authM, auth} = FBX;
@@ -3250,7 +3292,10 @@ function promoSheets(D){
 async function exportPromo(D, label){
   if (!D.runs.length) { toast('Bu seçimdə endirim yoxdur'); return; }
   const blob = makeXlsx(promoSheets(D)), name = `Promo_${itemSlug(label || 'analiz')}_${isoDay(D.a)}_${isoDay(D.end)}.xlsx`;
-  try { /* the installed iPhone app cannot save a file by itself: it opens the share sheet */
+  if (NATIVE) {   // the app opens the phone's share sheet: Files, WhatsApp, Mail...
+    shareNative(blob, name); return;
+  }
+  try { /* a page added to the iPhone's home screen cannot save a file by itself: it opens the share sheet */
     const file = new File([blob], name, {type: blob.type});
     if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -3495,7 +3540,7 @@ async function boot(){
   }
   try { await loadFirebase(); }
   catch (e) { S.gate = 'error'; S.gateMsg = 'Proqram yüklənmədi. İnterneti yoxlayıb yenidən açın.'; renderShell(); return; }
-  try { await FBX.authM.getRedirectResult(FBX.auth); } catch (e) { S.gateMsg = authMsg(e); }
+  if (!NATIVE) try { await FBX.authM.getRedirectResult(FBX.auth); } catch (e) { S.gateMsg = authMsg(e); }
   FBX.authM.onAuthStateChanged(FBX.auth, onUser);
 }
 function seedDemo(){
@@ -3505,6 +3550,7 @@ function seedDemo(){
 }
 window.__ky = {S, get Store(){ return Store; }, pricesOf: p => pricesOf(p), rankQuery, sigFromImage, verdict, encVec, saleKind, repathChanges};
 boot();
+if (NATIVE) NATIVE.post({action: 'ready'});   // the page works; the app keeps this version
 
 </script>
 <script>
