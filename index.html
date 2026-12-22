@@ -785,10 +785,11 @@ function wireOverlay(node){
 function pushOverlay(node){
   stack.push(node); $('#overlays').appendChild(node); wireOverlay(node);
   requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('open')));
+  nativeBar();
   try { history.pushState({ov: stack.length}, ''); node._pushed = true; } catch (e) { node._pushed = false; }
   return node;
 }
-function dropNode(node){ node.classList.remove('open'); node._onclose && node._onclose(); setTimeout(() => node.remove(), 240); }
+function dropNode(node){ node.classList.remove('open'); node._onclose && node._onclose(); setTimeout(() => node.remove(), 240); nativeBar(); }
 function closeTop(fromPop){
   const node = stack.pop(); if (!node) return;
   dropNode(node);
@@ -797,7 +798,7 @@ function closeTop(fromPop){
 }
 function swapTop(node){
   const old = stack.pop(); if (old) { dropNode(old); node._pushed = old._pushed; }
-  stack.push(node); $('#overlays').appendChild(node); wireOverlay(node);
+  stack.push(node); $('#overlays').appendChild(node); wireOverlay(node); nativeBar();
   requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('open')));
   return node;
 }
@@ -1274,7 +1275,7 @@ function route(){
 function localTheme(){ try { return localStorage.getItem('ky-theme-mine'); } catch (e) { return null; } }
 function applyTheme(){
   document.documentElement.dataset.theme = (!can.admin() && localTheme()) || S.settings.theme || 'nar';
-  if (!$('.scan-ov')) nativeBar();
+  nativeBar();
   document.title = S.settings.title || APP_NAME;
   try { localStorage.setItem('ky-title', S.settings.title || APP_NAME); } catch (e) {}
   try { localStorage.setItem('ky-theme', document.documentElement.dataset.theme); } catch (e) {}
@@ -1827,7 +1828,14 @@ function bestCard(p, badge, soft, pct){
 const pctOf = (mode, s) => Math.max(0, Math.min(100, Math.round(s * 100)));
 
 /* the strip behind the iPhone's clock takes the colour of what is on screen */
-function nativeBar(color){ if (NATIVE) NATIVE.post({action: 'bg', color: color || getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()}); }
+function nativeBar(){
+  if (!NATIVE) return;
+  let color = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  if (stack.length && stack[stack.length - 1].classList.contains('scan-ov')) color = '#0E0A0C';
+  else if (stack.some(n => $('.scrim', n)) && /^#[0-9a-f]{6}$/i.test(color))
+    color = '#' + [20, 10, 14].map((d, i) => Math.round(parseInt(color.slice(1 + i * 2, 3 + i * 2), 16) * .55 + d * .45).toString(16).padStart(2, '0')).join('');
+  NATIVE.post({action: 'bg', color});
+}
 /* long press on the app's icon: "Skan" or "Bazar analizi" */
 if (NATIVE) window.__mbGo = what => {
   if (what === 'analiz') { location.hash = '#analiz'; return; }
@@ -1857,8 +1865,7 @@ function openScanner(){
   drawChip();
   if (!embedder) getEmbedder().then(drawChip, drawChip);
   const stopCam = () => { stopped = true; clearTimeout(timer); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } };
-  node._onclose = () => { stopCam(); nativeBar(); };
-  nativeBar('#0E0A0C');
+  node._onclose = stopCam;
   node._onresume = () => { if (stream && stopped) { stopped = false; loop(); } };
   const isTop = () => stack[stack.length - 1] === node;
 
