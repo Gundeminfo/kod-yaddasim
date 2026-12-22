@@ -374,6 +374,7 @@ a.icon-btn{color:inherit;text-decoration:none}
 .ana-head .xls{margin-left:auto}
 .atable .nm{padding-left:0}
 .ana-tabs{position:relative}
+.atable td.when{white-space:normal}
 .range{margin:0;font-size:13px;color:var(--muted)}
 .brief p{margin:6px 0 0;font-size:15px;line-height:1.4}
 .gcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -3313,7 +3314,7 @@ async function openHistory(p, key){
       ${shops.length ? `<p class="hist-shops">${shops.map(([st, n]) => `<span>${shopDot(st)}${esc(storeName(st))}: ${n} dəfə</span>`).join('')}</p>` : ''}
       <h3 class="ana-h3">Endirimlər</h3>
       ${runs.length ? `<table class="atable"><thead><tr><th>Mağaza</th><th>Tarix</th><th>Qiymət</th><th>Endirim</th></tr></thead><tbody>
-        ${runs.map(x => `<tr><td>${shopDot(x.st)}${esc(storeName(x.st))}</td><td>${fmtDayNo(x.from)}${x.flags & 2 ? ' – davam edir' : x.to !== x.from ? ' – ' + fmtDayNo(x.to) : ''}<small class="hist-days">${x.to - x.from + 1} gün</small></td><td>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s></td><td>${x.pct}%</td></tr>`).join('')}</tbody></table>`
+        ${runs.map(x => `<tr><td>${shopDot(x.st)}${esc(storeName(x.st))}</td><td class="when">${fmtDayNo(x.from)}${x.flags & 2 ? ' – davam edir' : x.to !== x.from ? ' – ' + fmtDayNo(x.to) : ''}<small class="hist-days">${x.to - x.from + 1} gün</small></td><td>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s></td><td>${x.pct}%</td></tr>`).join('')}</tbody></table>`
         : '<p class="sub">Bu dövrdə endirim olmayıb.</p>'}
       <h3 class="ana-h3">Qiymət qrafiki</h3>
       <p class="sub">Ödənilən qiymət hər mağazada (endirim olanda endirimli qiymət)</p>
