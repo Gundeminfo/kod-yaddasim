@@ -127,7 +127,7 @@ export function parseObaPage(h){
     const img = (c.match(/<img\b[^>]*src="([^"]+)"/i) || [])[1] || '';
     const now = prices.filter(p => p !== old).pop();
     if (!now) continue;
-    out.push(item(slug(name), name, old || now, old ? now : null, {img}));
+    out.push(item(slug(name), name, old || now, old ? now : null, {img: img && new URL(img.replace(/&amp;/g, '&'), BASE_oba).href}));
   }
   return out;
 }
@@ -162,7 +162,7 @@ export function parseMqPage(h, shop){
     const was = (c.match(/<span class="was">([^<]*)<\/span>/) || [])[1];
     const img = (c.match(/<img class="pdimg" src="([^"]+)"/) || [])[1] || '';
     if (!name || !now) continue;
-    out.push(item(m[1], name, was || now, was ? now : null, {img}));
+    out.push(item(m[1], name, was || now, was ? now : null, {img: img && new URL(img.replace(/&amp;/g, '&'), BASE_mq).href}));
   }
   out.other = other;
   return out;

@@ -3,6 +3,7 @@
      data/hist/YYYY-MM.json    every change this month (first sighting in a month = that day's state)
      data/hist/index.json      which months exist, first day of the history
      data/status.json          what happened on the last run
+     data/prices/img.json      a picture address for every listing, read by the app only for goods the base does not have
      data/promo/YYYY.json      every discount of the year: the permanent memory the Analiz page reads
    A shop that fails, or returns far fewer items than last time, keeps yesterday's list and records
    no changes, so a broken page never looks like every product went off sale.
@@ -14,6 +15,7 @@ import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {packGrams, isSweetName} from './robot-lib.mjs';
+import {freshItems, packPics} from './robot-new.mjs';
 import {buildPromo, dayNo} from './robot-promo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -78,7 +80,7 @@ async function main(){
     const p = join(DATA, 'hist', m + '.json'), O = await readJson(p, null);
     if (O && repairHist(O, wolt)) await writeJson(p, O);
   }
-  const report = new Map();
+  const report = new Map(), pics = new Map();
   for (const st of stores) {
     const t0 = Date.now();
     const before = Object.keys((prev.items || {})[st.id] || {}).length;
@@ -86,7 +88,7 @@ async function main(){
       const old = (prev.stores || {})[st.id] || {};
       const list = await withTimeout(st.collect({prefer: old.venue, log: (...a) => console.log(`[${st.id}]`, ...a)}), TIME_LIMIT, st.id);
       const items = {};
-      /* pictures stay out: the app does not need them and they would make the daily file four times larger */
+      /* pictures go to a file of their own: in this one they would make it four times larger */
       for (const it of list) if (it && it.id && it.r != null && isSweetName(it.name)) items[it.id] = [it.name, it.r, it.s ?? null, it.unit || '', '', it.code || ''];
       const n = Object.keys(items).length;
       if (!n || (before > 40 && n < before * 0.6)) throw new Error(`az məhsul: ${n} (əvvəl ${before})`);
@@ -95,6 +97,7 @@ async function main(){
       const changed = moved ? bakuDay : old.changed || (Object.keys(was).length ? await lastMove(st.id, months.months, months.first) : bakuDay);
       const stale = daysBetween(changed, bakuDay) >= STALE_DAYS;
       latest.items[st.id] = items;
+      pics.set(st.id, new Map(list.filter(it => it && items[it.id] && /^https:\/\//.test(it.img || '')).map(it => [String(it.id), it.img])));
       latest.stores[st.id] = {name: st.name, via: st.via || null, ok: true, n, total: list.total || null, venue: list.venue || null, changed, stale,
         at: new Date().toISOString(), err: null, secs: Math.round((Date.now() - t0) / 1000)};
       const full = list.total ? ` (saytda ${list.total})` : '';
@@ -134,10 +137,16 @@ async function main(){
   if (!idx.months.includes(monthKey)) idx.months.push(monthKey);
   idx.months.sort(); idx.last = bakuDay;
   await writeJson(join(DATA, 'hist', 'index.json'), idx);
-  await writeJson(join(DATA, 'prices', 'latest.json'), latest);
   /* the year's discounts, worked out again from every month file */
   const files = [];
   for (const m of idx.months) { const h = m === monthKey ? H : await readJson(join(DATA, 'hist', m + '.json'), null); if (h && h.ev) files.push(h); }
+  latest.fresh = freshItems(files, latest, dayNo(Y, M, D));
+  await writeJson(join(DATA, 'prices', 'latest.json'), latest);
+  if (pics.size) {
+    const P = await readJson(join(DATA, 'prices', 'img.json'), {v: 1, img: {}});
+    for (const [id, m] of pics) if (m.size) P.img[id] = packPics(m);
+    P.day = bakuDay; await writeJson(join(DATA, 'prices', 'img.json'), P);
+  }
   const reads = {};
   for (const [id, m] of Object.entries(latest.stores)) { const d = m.at && dayOfIso(m.at); if (d) reads[id] = dayNo(...d.split('-').map(Number)); }
   const promo = buildPromo(files, latest, reads);
