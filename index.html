@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Məhsul Bazası">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,6 +135,9 @@ img{display:block;max-width:100%}
 .det-code > div{flex:1;min-width:0}
 .det-bar{margin:8px 0 0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .det-bar b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.acct-links{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;font-size:15px}
+.acct-links a,.gate .or a{color:var(--accent);font-weight:600}
+.linkish.danger{color:var(--danger)}
 .linkish{border:0;background:transparent;color:var(--accent);font-weight:700;padding:6px 0}
 .det-actions{display:flex;gap:10px;margin-top:20px}
 .det-actions .btn{flex:1}
@@ -361,6 +364,60 @@ a.icon-btn{color:inherit;text-decoration:none}
 .ana-row{display:flex;gap:8px}
 .ana-row select,.ana-row input,.ana-dates input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
 .ana-dates{display:flex;gap:8px}
+.ana-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--line);margin:0 calc(-1 * var(--pad)) 4px;padding:0 var(--pad)}
+.ana-tabs::-webkit-scrollbar{display:none}
+.ana-tabs button{flex:none;height:44px;padding:0 10px;border:0;border-bottom:3px solid transparent;margin-bottom:-1.5px;background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:600}
+.ana-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.ana-more summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--accent)}
+.ana-more .ana-row{margin-bottom:8px}
+.btn.xls{height:40px;padding:0 14px;font-size:14px}
+.ana-head .xls{margin-left:auto}
+.atable .nm{padding-left:0}
+.ana-tabs{position:relative}
+.range{margin:0;font-size:13px;color:var(--muted)}
+.brief p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.gcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:640px){.gcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gc{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gc-h b{font-size:16px;font-weight:700;line-height:1.2}
+.gc-h em{font-style:normal;font-size:11px;font-weight:650;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px}
+.gc-h strong{flex:none;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.gc-m{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}
+.gc-m span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.gc-m b{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.gc-m i{display:block;width:100%;height:8px;border-radius:3px}
+.gc-m small{font-size:11px;color:var(--muted)}
+.gc-s{font-size:13px;color:var(--muted);line-height:1.35}
+.gc-s.dark{color:var(--ink)}
+.gc-s.shops{display:flex;flex-wrap:wrap;gap:3px 12px}
+.gc-s.shops span{display:inline-flex;align-items:center}
+.how summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--accent)}
+.how p{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.gantt{display:block;width:100%;height:auto;touch-action:pan-y}
+.gantt .grid{stroke:var(--grid);stroke-width:1}
+.gantt .tick{fill:var(--muted);font-size:11px}
+.gantt .glab{fill:var(--ink);font-size:12px;dominant-baseline:middle}
+.gantt .gb{cursor:pointer}
+.gantt .gb:focus-visible{outline:2px solid var(--ink)}
+.say{margin:8px 0 14px;font-size:16px;line-height:1.45}
+.xscroll{overflow-x:auto}
+.atable.mx td:first-child{white-space:nowrap}
+.atable.mx small{display:block;font-size:11px;color:var(--muted)}
+.atable.wv tr[data-i]{cursor:pointer}
+.atable.wv td:first-child b{font-weight:600}
+.sub-row td{background:var(--paper);white-space:normal!important}
+.sub-row div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.sub-row div span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.mix{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mix span{padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.ana-h3 small{color:var(--muted);font-weight:500;font-size:14px}
+.ob-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-bottom:14px}
+.ob-list label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+.ob-list input{width:20px;height:20px;accent-color:var(--accent)}
+.grp-pick{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-size:14px;color:var(--muted)}
+.grp-pick select{flex:1;min-width:0;height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
 .ana-dates label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .ana{display:flex;flex-direction:column;gap:14px;padding-bottom:40px;transition:opacity .15s}
 .ana.busy{opacity:.55}
@@ -468,7 +525,7 @@ const STORES = [
 ];
 const HOME_STORE = 'araz';
 const PAGE = 60;   // cards drawn per step in long lists
-const DEMO = new URLSearchParams(location.search).has('demo');
+const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('demo');
 const DEMO_ROLE = new URLSearchParams(location.search).get('role') || 'owner';
 const OWNER_EMAIL = 'maksizyevv@gmail.com';
 const ROLE_LABEL = {owner: 'Sahib', editor: 'Əlavə edə bilər', viewer: 'Yalnız baxır'};
@@ -1243,7 +1300,8 @@ function renderGate(){
         <input class="inp" id="g-pass" type="password" placeholder="Şifrə" autocomplete="current-password">
         <button class="btn ghost wide" type="submit" id="g-sub">Şifrə ilə daxil ol</button>
       </form>
-      ${S.gateMsg ? `<p class="note">${esc(S.gateMsg)}</p>` : ''}</section>`;
+      ${S.gateMsg ? `<p class="note">${esc(S.gateMsg)}</p>` : ''}
+      <p class="or"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a></p></section>`;
     $('#g-in').onclick = signIn;
     $('#g-form').addEventListener('submit', ev => { ev.preventDefault(); signInEmail($('#g-email').value.trim(), $('#g-pass').value); });
     return;
@@ -1251,7 +1309,9 @@ function renderGate(){
   if (S.gate === 'denied') {
     app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1>
       <p class="note">«${esc(S.user && S.user.email)}» hesabının bu bazaya icazəsi yoxdur. Proqramın sahibindən sizi siyahıya əlavə etməsini xahiş edin.</p>
-      <button class="btn wide" id="g-out">Başqa hesabla daxil ol</button></section>`;
+      <button class="btn wide" id="g-out">Başqa hesabla daxil ol</button>
+      <button class="linkish danger" id="g-del">Hesabımı sil</button></section>`;
+    $('#g-del').onclick = deleteAccount;
     $('#g-out').onclick = () => FBX.authM.signOut(FBX.auth); return;
   }
   app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1><p class="note">${esc(S.gateMsg)}</p>
@@ -1911,12 +1971,32 @@ function bindThemeChips(sheet){
 const aiText = () => embedder ? 'Hazırdır. Skan telefonda işləyir, limitsizdir.' : S.ai === 'error' ? 'Model yüklənmədi. Skan rəngə görə işləyir. İnterneti yoxlayıb proqramı yenidən açın.' : 'Yüklənir…';
 function accountBlock(){
   return S.user
-    ? `<div class="acct"><span>${esc(S.user.email || '')}<br><small>${esc(ROLE_LABEL[S.role] || '')}</small></span><button class="btn ghost" id="s-out" style="height:40px">Çıxış</button></div>`
+    ? `<div class="acct"><span>${esc(S.user.email || '')}<br><small>${esc(ROLE_LABEL[S.role] || '')}</small></span><button class="btn ghost" id="s-out" style="height:40px">Çıxış</button></div>
+      <p class="acct-links"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a>${S.role === 'owner' ? '' : '<button class="linkish danger" id="s-del">Hesabımı sil</button>'}</p>`
     : `<p class="store-state">Demo rejimi (${esc(ROLE_LABEL[S.role] || '')})</p>`;
 }
 function bindAccount(sheet){
   const out = $('#s-out', sheet);
   if (out) out.onclick = async () => { if (await askConfirm('Hesabdan çıxılsın?', 'Çıxış')) { closeTop(); FBX.authM.signOut(FBX.auth); } };
+  const del = $('#s-del', sheet); if (del) del.onclick = deleteAccount;
+}
+/* removes the person's sign-in and their place on the owner's list; Firebase allows it only shortly after signing in */
+async function deleteAccount(){
+  const u = FBX && FBX.auth.currentUser; if (!u || S.role === 'owner') return;
+  if (!await askConfirm('Hesabınız və girişiniz həmişəlik silinsin? Əlavə etdiyiniz məhsullar bazada qalır, e-poçtunuz isə onlardan silinir.', 'Hesabı sil', true)) return;
+  if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 4 * 60e3) {
+    while (stack.length) closeTop();
+    await FBX.authM.signOut(FBX.auth); S.gateMsg = 'Hesabı silmək üçün yenidən daxil olun və dərhal «Hesabımı sil» düyməsini basın.'; renderShell(); return;
+  }
+  const email = myEmail(), gone = 'silinmiş istifadəçi';
+  /* the person's e-mail comes off the products they added or changed */
+  const mine = S.products.filter(p => p.createdBy === email || p.updatedBy === email).map(p => [p.id, {...(p.createdBy === email ? {createdBy: gone} : {}), ...(p.updatedBy === email ? {updatedBy: gone} : {})}]);
+  try { for (let i = 0; i < mine.length; i += 200) await Store.patchMany('products', mine.slice(i, i + 200)); }
+  catch (e) { if (S.role === 'editor') { toast('Hesab silinmədi. İnterneti yoxlayıb yenidən cəhd edin.'); return; } }
+  stopMember();
+  try { await Store.remove('members', email); } catch (e) {}   // the owner's rules may keep the list to the owner alone
+  try { await FBX.authM.deleteUser(u); while (stack.length) closeTop(); S.gateMsg = 'Hesabınız silindi.'; renderShell(); }
+  catch (e) { S.gateMsg = 'Hesab silinmədi. Çıxıb yenidən daxil olun və bir də cəhd edin.'; await FBX.authM.signOut(FBX.auth); }
 }
 function openMemberSettings(){
   const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Ayarlar"></div></div>`);
@@ -2165,6 +2245,7 @@ async function signIn(){
    writes two kinds of file next to this page:
      data/prices/latest.json   today's prices
        {v, at, stores: {id: {name, ok, n, at, err}}, items: {store: {itemId: [name, r, s, unit, img, code]}}}
+     data/promo/YYYY.json      every discount of that year, one line each (the permanent memory)
      data/hist/YYYY-MM.json    every change in that month
        {v, month, last: day, names: {'store:id': name}, ev: [[day, store, id, r, s], ...]}
        the first entry of an item in a month is its state that day; after that only changes;
@@ -2298,23 +2379,32 @@ function timelines(months, stores){
   for (const t of out.values()) t.pts.sort((a, b) => a[0] - b[0]);
   return {items: out, last};
 }
-/* runs of days on sale and changes of the regular price, inside [a, b] */
-function itemStory(t, a, b){
-  const promos = [], moves = [];
-  let cur = null, prevR = null;
-  const pts = t.pts;
+/*RUNS: the same text as in robot-promo.mjs */
+const GONE_DAYS = 7, BLINK_DAYS = 1, NEW_OFFER = 0.05;
+
+/* one product's points [[day, r, s], ...] in order -> its discounts, up to the day `end` */
+function promoRuns(pts, end, start = -Infinity){
+  const out = []; let cur = null, off = null;   // off: how the last break began, 'gone' or 'regular'
   for (let i = 0; i < pts.length; i++) {
-    const [d, r, s] = pts[i], next = i + 1 < pts.length ? pts[i + 1][0] - 1 : b;
-    if (r != null && prevR != null && r !== prevR && d >= a && d <= b) moves.push({day: d, from: prevR, to: r});
-    if (r != null) prevR = r;
-    const from = Math.max(d, a), to = Math.min(next, b);
+    const [d, r, s] = pts[i], to = Math.min(end, i + 1 < pts.length ? pts[i + 1][0] - 1 : end);
+    if (d > end || to < d) continue;
     const sale = r != null && s != null && s < r;
-    if (sale && to >= from) {
-      const pct = Math.round((1 - s / r) * 100);
-      if (cur && cur.to >= from - 1) { cur.to = to; cur.pct = Math.max(cur.pct, pct); cur.s = Math.min(cur.s, s); }
-      else { cur = {from, to, pct, r, s}; promos.push(cur); }
-    } else if (!sale && to >= from) cur = null;
+    if (!sale) { if (cur && !off) off = r == null ? 'gone' : 'regular'; else if (off === 'gone' && r != null) off = 'regular'; continue; }
+    const gap = cur ? d - cur.to - 1 : 0, same = cur && Math.abs(s - cur.s) < 0.005;
+    const joins = cur && (off === 'gone' ? gap <= GONE_DAYS && same : off === 'regular' ? gap <= BLINK_DAYS && same : Math.abs(s - cur.s) / cur.s <= NEW_OFFER);
+    if (joins) { cur.to = to; if (s < cur.s) { cur.s = s; cur.r = r; } }
+    else { cur = {from: d, to, r, s, flags: d <= start ? 1 : 0}; out.push(cur); }
+    off = null;
   }
+  for (const x of out) if (x.to >= end) x.flags |= 2;
+  return out;
+}
+/*RUNS-END*/
+/* a product's discounts and the changes of its regular price, inside [a, b] */
+function itemStory(t, a, b){
+  const moves = []; let prevR = null;
+  for (const [d, r] of t.pts) { if (r == null) continue; if (prevR != null && r !== prevR && d >= a && d <= b) moves.push({day: d, from: prevR, to: r}); prevR = r; }
+  const promos = promoRuns(t.pts, b).filter(x => x.to >= a).map(x => ({...x, from: Math.max(x.from, a), pct: Math.round((1 - x.s / x.r) * 100)}));
   return {promos, moves};
 }
 
@@ -2340,7 +2430,7 @@ function productOfItem(key){
 const productByName = name => { productOfItem(''); return nameMap.get(itemNameKey(name)) || null; };
 
 /* a shop's barcode that is a real EAN (Wolt shops give them): the same product in every shop that has it */
-const eanOf = t => { const L = LIVE.idx && LIVE.idx[t.st], it = L && L.byId.get(t.id), c = it && it.code; return c && /^\d{8}$|^\d{12,14}$/.test(c) && !/^10000/.test(c) ? c : null; };
+const eanOf = t => { const L = LIVE.idx && LIVE.idx[t.st], it = L && L.byId.get(t.id), c = (it && it.code) || t.ean; return c && /^\d{8}$|^\d{12,14}$/.test(c) && !/^10000/.test(c) ? c : null; };
 /* the same name in two shops, written a little differently: "Kit Kat 41 q" = "KIT KAT 41QR" */
 const itemNameKey = s => norm(s).replace(/(\d)\s+(?=(qr|gr|q|g|kq|kg|ml|l)\b)/g, '$1').replace(/(\d)(qr|gr|g)\b/g, '$1q').replace(/(\d)kg\b/g, '$1kq').replace(/[^a-z0-9]+/g, ' ').trim();
 /*FAM*/
@@ -2410,6 +2500,132 @@ function famJoin(groups){
   return groups.map((_, i) => find(i));
 }
 /*FAM-END*/
+/*TAX*/
+/* ---------- product groups and brands, read from the name ----------
+   Every shop files its goods its own way, so the group ("Dolğulu vafli", "Plitka şokolad"...) and the brand come from the
+   product's name. The first rule that fits wins. The owner can move a product by hand (settings.grp). */
+const GROUPS = [
+  ['vafli-dolgu', 'Vafli', 'Dolğulu vafli'], ['vafli-ortuk', 'Vafli', 'Şokolad örtüklü vafli'], ['vafli-rulon', 'Vafli', 'Vafli rulon və çubuq'], ['vafli-tort', 'Vafli', 'Vafli tort'],
+  ['pec-krem', 'Peçenye', 'Dolğulu (kremli) peçenye'], ['pec-ortuk', 'Peçenye', 'Şokoladlı peçenye'], ['pec-sade', 'Peçenye', 'Sadə peçenye'], ['pec-yulaf', 'Peçenye', 'Yulaflı və diet peçenye'], ['kurabiye', 'Peçenye', 'Kurabiyə'], ['pryanik', 'Peçenye', 'Pryanik və suşki'],
+  ['kreker', 'Kreker', 'Kreker və duzlu çubuq'],
+  ['keks', 'Keks', 'Keks və biskvit'], ['rulet', 'Keks', 'Rulet'], ['chocopie', 'Keks', 'Çoko-pay'], ['kruasan', 'Keks', 'Kruasan və donat'], ['tort', 'Keks', 'Tort və desert'],
+  ['plitka', 'Şokolad', 'Plitka şokolad'], ['baton', 'Şokolad', 'Şokolad baton'], ['shok-konfet', 'Şokolad', 'Şokolad konfet'], ['shok-qutu', 'Şokolad', 'Qutu şokolad'], ['shok-yagi', 'Şokolad', 'Şokolad yağı və krem'], ['shok-usaq', 'Şokolad', 'Sürpriz və oyuncaqlı'], ['draje', 'Şokolad', 'Draje'],
+  ['karamel', 'Karamel', 'Karamel'], ['iris', 'Karamel', 'İris və toffi'], ['lolipop', 'Karamel', 'Lolipop'], ['nane', 'Karamel', 'Nanə və çeynənən konfet'],
+  ['jele', 'Jele', 'Jele konfet və marmelad'], ['zefir', 'Jele', 'Zefir və marşmellou'],
+  ['saqqiz', 'Saqqız', 'Saqqız'],
+  ['halva', 'Şərq şirniyyatı', 'Halva'], ['lokum', 'Şərq şirniyyatı', 'Lokum'], ['qozinaq', 'Şərq şirniyyatı', 'Qozinaq'], ['nogul', 'Şərq şirniyyatı', 'Noğul və pişmaniyə'], ['paxlava', 'Şərq şirniyyatı', 'Paxlava və milli şirniyyat'],
+  ['taxil', 'Taxıl', 'Taxıl və protein batonu'],
+  ['diger', 'Digər', 'Digər şirniyyat'], ['xaric', '', 'Şirniyyat deyil']];
+const GROUP = new Map(GROUPS.map(([id, top, name]) => [id, {id, top, name}]));
+function groupOf(name){
+  const n = ' ' + norm(name).replace(/[^a-z0-9.,&%]+/g, ' ') + ' ', w = famWeight(norm(name));
+  const has = re => re.test(n), kg = w === 0, g = w || 0;
+  /* not sweets at all */
+  if (has(/kokteyl(?!.*(konfet|dirol|saqqiz|jele))| \d+ ?ml | \d+([.,]\d+)? ?l | siyenek| kolbasal| sosisk| peras(k|s)i| piras(k|q)i| pendirli sandiv|sandivic,|sebzeli| doner| kabab| cipsi| lays |rollton| kakao, 25|kakao 25 ?q|kakaosu | sepinti|seker tozu|sirab|la cusina|dr oetker vanil| kartof(lu| fri)| toyuq| yumurta ag/) && !has(/konfet|kreker|kraker|pecen|dirol|saqqiz|karamel|rulet|chupa|lolli/)) return 'xaric';
+  if (has(/ (limonad|kompot|sirke|sampun|toothpaste|dis pastasi|kolbasa|sosis|ketcup|mayonez|makaron|qatiq|kefir|ayran|xama|kesmik|kere yagi|gunebaxan yagi|zeytun|pivo|su|sampan|sabun|qelyan|pelmen|pizza unu|qida boyasi|maya|duz|corek|lavas|un|dezodorant|parfum|sam|ficca|stekan|sekerqabi|seker tozu|nisasta|qabartma|jele tozu|kisel|puding tozu) /) && !has(/sokolad|konfet|pecen|vafl|keks|karamel|marmelad|jele konf|draje|saqqiz|halva|lokum|biskv|kreker|kruas|desert|tort|baton|cukolata/)) return 'xaric';
+  if (has(/ dis pastasi | cips| chips| sneki| popkorn| popcorn| kofe 3| qehve( |si)| cay (dem|qara|yasil)| cay desgahi| dondurma| plombir| eskimo| morojen| icki | siresi | sire /) && !has(/konfet|pecen|vafl(?!eln|n)|keks|karamel|marmelad|draje|saqqiz|halva|lokum|biskv|kreker|sufle|plitka| sok(olad)? |tort|rulet|chupa|bebeto|alenka|elvan|hamlet|pokofeyn/)) return 'xaric';
+  if (has(/milky sip|xacapuri| simit |parmalat|yuyucu|quberniya|ermiqurt|danissimo|disney .*eqq|kukruz| cemi |sirok |kesmikli (kutle|desert)|zuber|cay desti|rozmarin|xircildayan|sakalli| ampul|formali qab/)) return 'xaric';
+  /* well-known lines whose names do not say what they are */
+  if (has(/hoshbesh|vafers|ulker kat kat|la monde (findiq|sud|sokolad|kakao|limon|vanil)[a-z]* \d/) && !has(/konfet|karamel|truff/)) return 'vafli-dolgu';
+  if (has(/cornet/)) return has(/ kruas/) ? 'kruasan' : 'vafli-dolgu';
+  if (has(/burger/) && has(/ eti |ozmo/)) return 'pec-krem';
+  if (has(/ozmo hoppo|cokoprens|super kontik|eti canga|ulker probis|ulker rondo/)) return 'pec-krem';
+  if (has(/petit ?beur|cici bebe|bismak sport|petibor|potibor/)) return has(/kreml|sokolad ort/) ? 'pec-krem' : 'pec-sade';
+  if (has(/pranik|prianik|pryannik|xlebsi|pryanko|sushki| koke | kulce/)) return 'pryanik';
+  if (has(/korjik/)) return 'kurabiye';
+  if (has(/krussan/)) return 'kruasan';
+  if (has(/elvan today|today .*(bomb|snowball)/) && !has(/kruas|kroua|croiss|donut|cornet/)) return 'keks';
+  if (has(/papita|biskolata|biskivit/)) return has(/ kek/) ? 'keks' : 'pec-ortuk';
+  if (has(/ kete[ ,]| bamiye/)) return 'paxlava';
+  if (has(/ nabat/)) return 'karamel';
+  if (has(/krokan/) && !has(/sokolad|bar /)) return 'qozinaq';
+  if (has(/ pec\./)) return has(/ovs/) ? 'pec-yulaf' : 'pec-sade';
+  if (has(/adicto br|kek[ ,.]| kek$/) && !has(/sokolad pla|rulet/)) return 'keks';
+  if (has(/adicto/)) return g > 45 ? 'plitka' : 'baton';
+  if (has(/ kinder \d ?ed /)) return 'plitka';
+  if (has(/kinder love/)) return 'shok-qutu';
+  if (has(/pambiq|pamuk seker/)) return 'zefir';
+  if (has(/popping candy|pop candy/)) return 'karamel';
+  if (has(/zveri|bonny|bim ?bom/)) return 'jele';
+  if (has(/mini eggs/)) return 'draje';
+  if (has(/protein rex/)) return has(/vafl/) ? 'vafli-dolgu' : 'taxil';
+  /* gum and mints */
+  if (has(/saqqiz|sakiz| gum | orbit | dirol | eclipse | five | turbo | bubble gum|bubblegum| hubba | big ?babol|love is/)) return has(/lol+ipop|chupa/) ? 'lolipop' : 'saqqiz';
+  if (has(/mentos|tic ?tac|mamba|scandic|impact mint|impact |compass intense|\bmints?\b|nane aromali|fruit? ?tella|frutt?ella|fruitella|tofita|skittles|meller|halls|bon ?pari|rondo|nane konfet|ceynenen|yumi|maoam|sugus|starburst| rex /) && !has(/sokolad|iris|lol+ipop|marmelad|jele|jelly/)) return 'nane';
+  if (has(/chup/) && has(/marmelad|jelly|belts|jele /)) return 'jele';
+  if (has(/lol+ipop|chupa|cupa|cubuqlu sovurma|dip ?(&|n|and)? ?lick|lolli|petusok|cubuqda konf|cubuqlu konf|coksucker|candy pop/)) return 'lolipop';
+  /* eastern sweets */
+  if (has(/ halva| helva/) && !has(/ vafl| konfet| baton/)) return 'halva';
+  if (has(/lokum|rahat luk|turkish delight/)) return 'lokum';
+  if (has(/qozinaq|kozina[kq]|qozinaki|kozinaki/)) return 'qozinaq';
+  if (has(/nogul|pismaniy|pismaniye|cek cek|cekcek/)) return 'nogul';
+  if (has(/paxlava|baklava|sekerbura|qogal|mutaki|badambura|ezmesi sirni|kete /)) return 'paxlava';
+  /* children's eggs and toys */
+  if (has(/oyuncaq|surpriz yum|yumurta|yumurtasi|kinder joy|kinder surpr|toybox|toy box|ozibox|surprise egg| egg |ozmo egg|ozmo fun|sweet box|maska |plastik yum/) && !has(/ keks/)) return 'shok-usaq';
+  if (has(/yagi( |$)|pastasi|nutella|krem pasta|cokokrem|cokoprens krem|fistiq ezmesi|findiq ezmesi|findigi ezmesi|yerfistigi ezmesi|sokoladli krem|sokolad krem |kakaolu krem |surulen|spread|nutti|shokki ?mokki|sarelle|suse,|tubikde/) && !has(/pecen|vafl|konfet|keks|biskv|plitka|baton| kere |krem pecen|kremali|kruas|donut|kreker/)) return 'shok-yagi';
+  if (has(/ezmesi/) && !has(/ konfet|halva/)) return 'shok-yagi';
+  if (has(/advent|teqvim/)) return 'shok-usaq';
+  /* baked goods */
+  if (has(/kruas|kroua|croiss|donut|donat|ponc|puf boreyi|sloyka|bulk|bulocka|sinabon/)) return 'kruasan';
+  if (has(/vafl|vafel|wafer|gofret|qofret|hosbes|waflim|konafetto|artek|kat tat|kitkat|kit kat|bueno|dido |cocolay|vaflili/) && !has(/ kruas| keks| rulet|kinder maxi/)) {
+    if (has(/kitkat|kit kat|bueno|dido /)) return 'vafli-ortuk';
+    if (has(/tort/) && !has(/tortini|tartini/)) return 'vafli-tort';
+    if (has(/rulo|trubo|trubk|stick|cubuq|roll|rul /)) return 'vafli-rulon';
+    if (has(/qlaz|glaz|ortuk|kaplam|dido|metro |bueno|konafetto|cocolay|coated|enrob|nirvana|maximus/)) return 'vafli-ortuk';
+    if (kg) return has(/sokolad|cikol|choco/) ? 'vafli-ortuk' : 'vafli-dolgu';
+    /* one small bar called "şokoladlı vafli" is a coated bar, a pack of 100 g and more has a chocolate filling */
+    if (g && g <= 55 && has(/sokolad|sokoladli|cikol|choco|shok|sokal/) && !has(/hosbes|waflim|kakao/)) return 'vafli-ortuk';
+    return 'vafli-dolgu';
+  }
+  if (has(/choco ?pie|coco ?pay|choko ?pay|chocopie|cokopay|coko ?pie|halley|wagon wheel|lotte.*pie|orion.*pie/)) return 'chocopie';
+  if (has(/rulet/) && !has(/konfet/)) return 'rulet';
+  if (has(/kreker|kraker|krekeri|cracker|crax|cizi|tuc |duzlu cubuq|cubuq kreker|solomka|salamka|grissini|pretzel| krax|susami cubuq|cubuklari|cubuqlari/) && !has(/sokolad ortuk/)) return 'kreker';
+  if (has(/pryanik|suski|susski|susk|susqi|baranki|barank|suxari|suxar|sooski|xlebts|xlebci/)) return 'pryanik';
+  if (has(/kurabiy|qurabiy|kurabye/)) return 'kurabiye';
+  if (has(/keks|kek |dankek|popkek|paykek|kekstra|brauni|brown|muffin|maffin|biskvit(?!.*(pecen|kreker))|cake|barni|luppo|kupelka|kovrij|madlen|8kek|browni|cupcake|yarris|tiramisu desert/) && !has(/pecen|kruas| konfet|cheesecake sok|cake sokolad|burcak|ikram|biskrem|cookie/)) return has(/tort/) ? 'tort' : 'keks';
+  if (has(/pecen|pechen|biskuv|biscuit|biskv|cookie|petib|potib|oreo|tutku|biskrem|burcak|biscolata|benimo|petito|hanimel|finger|leibniz|bukme|yubileyn|marie | lu |savoiard|eti cin |cin portag|cin ciyel|ikram |savoyard|gullon|galet/) && !has(/plitka|sokoladi? .*oreo|milka.*oreo|baton |figur/)) {
+    if (has(/yulaf|ovsyan|oat|diet|sekersiz|qlutensiz|glutensiz|taxil|tam bug|kepek|lifli|lifalif|fitness|fit |burcak|sante|granola|muesli|musli|digestive|protein/)) return 'pec-yulaf';
+    if (has(/kreml|kremal|qaymaq|sendvic|sandvic|sandwich|sandvi|sendvi|oreo|biskrem|iclik|dolgu|tutku|cemli|jeleli|marmelad|povidlo|cream|krem |benimo|konfitur|double|eti cin|cin portag|cin ciyel|ikram/)) return 'pec-krem';
+    if (has(/sokolad|cikolat|choco|qlaz|glaz|biscolata|kakaolu damla|shok|sokal/)) return 'pec-ortuk';
+    return 'pec-sade';
+  }
+  if (has(/ tort| torta|cheesecake qut|cizkeyk|desert|pirojna|pirojen|eclair|ekler|tiramisu|profiterol|bisse|bize |beze |meringue|puding|sufle(?!.*konfet)|bonjour|bonjur|meyveli sirni|trayfl|trifle/) && !has(/sokolad|konfet|karamel|baton/)) return 'tort';
+  if (has(/granola|musli|muesli|protein|taxil|cereal|fitness|corny|bombbar|snaq|fabriq|batoncik.*(taxil|yulaf|meyve)|yulaf|ovsyan|sante|bite |go on|crunch bar|energy bar|xurma/) && !has(/ plitka| konfet/)) return 'taxil';
+  /* jelly and marshmallow */
+  if (has(/ puf | puff|marmellou|sm[ae]rsm|marsm|marshm|zefir|chamallow|suflam|yumusaq seker|yumsaq seker|pastila|pamuk seker/)) return has(/spaget/) ? 'jele' : 'zefir';
+  if (has(/jele|marmelad|marmalat|haribo|bebeto|trolli|jelly|jelibon|gumm|jelebon|fini |akbulak|ogopogo|vidal|worms|goldies|ayiciq|yupo|hitschler|ulker yupo|turs konf|sour|belts/) && !has(/sokolad.*(jele|marmelad)|jele.*sokolad|qlaz|karamel| kq .*sokolad/)) return 'jele';
+  if (has(/ iris|toffi|toffee|toffix|tofix|korovk|karovk|krovk|korivk|lokmalik iris|kis kis|tuzik|fudge|qatilasdirilmis.*konfet/) && !has(/toffifee| plitka| baton|sokolad.*toffee crisp/)) return 'iris';
+  if (has(/karamel|caramel|sovurma|ledenec|racki|rachki|duses|barbaris|sekerleme|bonbon seker|bon bon seker|karamelka|monpans|sucuklu/) && !has(/sokolad|plitka|baton|snickers|twix|mars |trufel|trufle|truffel|merci|draje|milka|lindt|ritter/)) return 'karamel';
+  if (has(/draje|dragee|m&m|m & m|skittles|bonibon|bonnibon|smarties|drajeli/) && !has(/plitka/)) return 'draje';
+  /* chocolate */
+  if (has(/baton|snickers|snikers|farm bar|twix| mars |bounty|kitkat|kit kat| nuts |picnic|albeni|milky way|metro |ulker cokonat|coco star|lion |bueno|dido|kinder maxi|kinder country|kinder delice|milk slice|sut dilim|cokomel|rulokat|caramio| bar |sokolad bar|corny|toffee crisp|krokant bar|big milk|maxi /) && !has(/plitka|qutu|kinder choc.*100/)) return kg ? 'shok-konfet' : 'baton';
+  if (has(/ merci /) && g && g <= 110 && !has(/qutu/)) return 'plitka';
+  if (has(/plitka|tablet|milka|alpen gold|ritter|lindt excel|excelc|alenka|alyonka|toblerone|kinder choc|kinder sok|nestle.*(sud|tund|ag|findiq|bitter|dark|badam|uzum|classic|filling)|babaevskiy|babayevskiy|torras|pobed|poristiy|dilim|cotte|schogetten|kare |maitre|lacmi|antep fist|bitter|baton sok/) && !has(/ konfet|qutu|qutuda|trufel|truffle|assorti|bukme/) && !kg) return 'plitka';
+  if (has(/qutu|qutuda|merci|raffael|rocher|toffifee|roshen assort|korkunov|paket.*box|gift|hediyy|truffl|trufel|trufle|truffel|lindor|sellec|collection|assorti|prestij|heart|celebr|after eight|bukme/) && !kg && !has(/ kq /)) return 'shok-qutu';
+  if (has(/sokolad|marsianka| shok | sok | sok\.| shok\.|shokol|sokol|sokal|cikolat|choco|konfet|trufel|trufle|truffel|truffle|bonbon|pralin|praline|konf /)) {
+    if (kg || has(/konfet|trufel|praline|bonbon/) || !g || g > 160) return kg || has(/konfet|trufel|trufle|truffel|praline|bonbon/) ? 'shok-konfet' : g > 160 ? 'shok-qutu' : 'shok-konfet';
+    return g <= 55 ? 'baton' : 'plitka';
+  }
+  if (kg) return 'shok-konfet';
+  if (has(/ maredo | babyfox| fox /) && g && g <= 65) return 'baton';
+  return 'diger';
+}
+/* [what is shown, words that name it]; sub-brands go under the house a trade buyer knows them by */
+const BRANDS = [
+  ['Ulduz', 'ulduz(?! ?(formali|sekilli))'], ['La Monde', 'la ?monde'], ['Laran', 'laran'], ['Estella', 'estella'],
+  ['Şölen', 's(h)?olen|ozmo|biscolata|biskolata|papita|luppo|nutymax|chocodans|boombastic|amada'], ['Roshen', 'roshen|lovita|konafetto|konafeto|lacmi|korovka roshen|krocker|bim ?bom|chupa roshen'],
+  ['Eti', 'eti|tutku|hosbes|hoshbesh|burcak|petito|adicto|crax|lifalif|popkek|benimo|canga'], ['Ülker', 'ulker|dankek|albeni|biskrem|cokokrem|cokoprens|halley|kekstra|cizi|cizivic|yupo|hanimeller|altinbasak|probis|krispi|ikram'],
+  ['Nestle', 'nestle|kit ?kat|nesquik|nuts|bon ?pari'], ['Kinder', 'kinder'], ['Ferrero', 'ferrero|raffaello|raffaelo|rafaello'], ['Nutella', 'nutella'], ['Tic Tac', 'tic ?tac'],
+  ['Mars', 'snickers|snikers|mars|twix|bounty|m&m|m & m|m&ms|milky way|skittles'], ['Milka', 'milka'], ['Alpen Gold', 'alpen ?gold'], ['Oreo', 'oreo'], ['Toblerone', 'toblerone'], ['Barni', 'barni'], ['Tuc', 'tuc'],
+  ['Mentos', 'mentos'], ['Dirol', 'dirol'], ['Orbit', 'orbit'], ['Chupa Chups', 'chupa ?chups|cupa ?cups|chupa ?cups'], ['Fruittella', 'frui?t+ ?-?tella|frutella'], ['Meller', 'meller'], ['Haribo', 'haribo'], ['Bebeto', 'bebeto'], ['Trolli', 'trolli'], ['Fini', 'fini'], ['Akbulak', 'akbulak'], ['Vidal', 'vidal'], ['Hitschler', 'hitsch(ler|ies)'], ['Mamba', 'mamba'],
+  ['Merci', 'merci'], ['Toffifee', 'toffifee'], ['Storck', 'storck|knoppers|werther'], ['Ritter Sport', 'ritter'], ['Lindt', 'lindt|lindor|excellence'], ['Maitre Truffout', 'maitre|truffout'], ['Hamlet', 'hamlet'],
+  ['Maredo', 'maredo|monte lemo'], ['Konfirom', 'konfirom|darenka|bernini'], ['Bismak', 'bismak'], ['Bolluq', 'bolluq'], ['Mirzəoğlu', 'mirzeoglu'], ['Azza', 'azza'], ['Aidin', 'aidin'], ['Behre', 'behre'], ['Bonita', 'bonita'], ['Can', 'can ?pa|^(ceki ile )?can'], ['Əsl Tam', 'esl tam'], ['Akkond', 'akkond|otlomi'], ['Yashkino', 'ya(sh|s)kino'], ['KDV', 'kdv|versal|notabum'],
+  ['Rot Front', 'rot ?front'], ['Krasnıy Oktyabr', 'krasn[iy]+y? ?oktyabr|kr/o|kras\\.? ?okt|alenka|alyonka'], ['Babayevskiy', 'baba(y)?ev(skiy|ski)'], ['Slavyanka', 'slavyanka|slav\\.'], ['Konti', 'konti|bonjour|bonjur|kontik'], ['AVK', 'avk'], ['Millennium', 'mill?enn?ium'], ['Pobeda', 'pobeda'], ['Volsk', 'volsk(iy)?'], ['Nevskiy', 'nevskiy'], ['Essen', 'essen'], ['Rahat', 'rahat(?! ?lokum)'], ['Sladunitsa', 'sladuni[tcs]+a'], ['Sladonej', 'sladonej'], ['Sladok', 'sladok|sladyona|sladena|sladiona'], ['Akulchev', 'akulc(h)?ev'], ['Çudo Vkusa', 'c(h)?udo'], ['Marsianka', 'marsianka'], ['Sirius', 'sirius|nejnetta'], ['Deya', 'deya'], ['Konfil', 'konfil'], ['Konfitreyd', 'konfitreyd'], ['Sweet Life', 'swe+t life'], ['Vkus Şçastya', 'vkus s[cs]+astya'],
+  ['Orion', 'orion'], ['Lotte', 'lotte'], ['Elvan', 'elvan|toffix'], ['Torku', 'torku'], ['7 Days', '7 ?days'], ['Lukas', 'lukas'], ['Russkiy Biskvit', 'rus+kiy biskvit'], ['Baker House', 'baker house'], ['Posidelkino', 'posidelkino'], ['Yubileynoe', 'yubil[a-z]*'], ['Lyubimıy Kray', 'lyubimiy kray|krai'], ['Ageevskiy', 'ageev[a-z]*'], ['Grona', 'grona'], ['Nazari', 'nazari'], ['Carilo', 'carilo'], ['Gullon', 'gullon'], ['Schar', 'schar'], ['Loacker', 'loacker'], ['Vicenzi', 'vicenzi'],
+  ['Azovskaya', 'azovsk[a-z]*'], ['Timosha', 'timosha'], ['Koska', 'koska'], ['Zolotoy Vek', 'zolotoy vek'], ['Shokki Mokki', 's(h)?ok+i ?mok+i'], ['Snaq Fabriq', 'snaq'], ['Bombbar', 'bombbar'], ['Corny', 'corny'], ['Axa', 'axa'], ['Sante', 'sante'], ['Soj', 'soj'], ['Dr. Körner', 'dr\\.? ?korner'], ['Impact', 'impact'], ['Scandic', 'scandic'], ['Love is', 'love is'], ['Toybox', 'toybox'], ['Ozibox', 'ozibox'], ['Johny Bee', 'johny bee'], ['Prestige', 'prestige'], ['Baby Fox', 'baby ?fox'], ['Shoniz', 's(h)?oniz'], ['TAC', 'tac'], ['Elit', 'elit'], ['Adrina', 'adrina?'], ['Odel', 'odel'], ['Dorna', 'dorna'], ['Beyaz', 'beyaz'], ['Bianca', 'bianca'], ['Feiny', 'feiny'], ['Konfella', 'konfella'], ['Tamdad', 'tamdad'], ['Tokay', 'tokay'], ['Tristar', 'tristar'], ['Sufida', 'sufida'], ['Vitadiet', 'vitadiet'], ['Kupiec', 'kupiec'], ['Yummi Gummi', 'yummi'], ['Ləzzət', 'lezzet'], ['Fırın', 'firin'], ['Monamo', 'monamo'], ['Sweet Plus', 'sweet ?(plus|\\+)'], ['Cobarde', 'cobarde'], ['Fazer', 'fazer'], ["Witor's", 'witor.?s'], ['Taha', 'taha'], ['Anata', 'anata'], ['Sladus', 'sladus'], ['Darletto', 'darletto'], ['Kolomenskiy', 'kolomensk[a-z]*'], ['Kreki', 'kreki'], ['FS', 'fs'], ['Her Gün', 'her ?gun']]
+  .map(([name, re]) => [name, new RegExp('(^|[^a-z0-9])(' + re + ')([^a-z0-9]|$)')]);
+const brandOf = name => { const n = norm(name); const b = BRANDS.find(([, re]) => re.test(n)); return b ? b[0] : ''; };
+/*TAX-END*/
 /* the shop's listing for a card that was typed from a leaflet ("AXA Granola çeşidləri 330 q"): one listing with the same weight,
    flavour and name words, or several of them at one price (the flavours of an assortment) */
 function famFind(L, name){
@@ -2433,9 +2649,9 @@ const famBaseKey = t => {
 function families(){
   const months = [...HIST.keys()].sort();
   const manual = S.products.reduce((n, p) => n + (Array.isArray(p.ph) ? p.ph.length : 0), 0);
-  const sig = [LIVE.v, S.products.length, manual, ...months.map(m => m + ':' + ((HIST.get(m) || {}).ev || []).length)].join('|');
+  const sig = [LIVE.v, S.products.length, manual, promoV, ...months.map(m => m + ':' + ((HIST.get(m) || {}).ev || []).length)].join('|');
   if (famCache.sig === sig) return famCache;
-  const {items} = timelines(months, null);
+  const items = knownItems();
   const base = new Map(), keyOf = new Map();
   for (const t of items.values()) {
     const {p, gk} = famBaseKey(t);
@@ -2455,7 +2671,7 @@ function families(){
     info.set(fk, {p: lead.p || null, name: lead.name, text: norm(list.flatMap(g => [g.name, ...g.names]).join(' | '))});
   }
   const of = new Map(); for (const [k, gk] of keyOf) of.set(k, ofGk.get(gk));
-  famCache = {sig, of, ofGk, info};
+  famCache = {sig, of, ofGk, info, items};
   return famCache;
 }
 /* the family of one listing (a listing seen after the families were worked out stays on its own) */
@@ -2529,8 +2745,110 @@ function bindCharts(root){
 const HEAT = [[10, 'var(--q1)'], [20, 'var(--q2)'], [30, 'var(--q3)'], [40, 'var(--q4)'], [50, 'var(--q5)'], [101, 'var(--q6)']];
 const heatOf = pct => (HEAT.find(([lim]) => pct < lim) || HEAT[HEAT.length - 1])[1];
 
+/* ---------- the permanent promo archive ----------
+   The robot keeps every discount ever seen in data/promo/YYYY.json (one line per product, shop and period), so a whole year opens
+   from one small file. Prices people wrote in the app (OBA's shelf discounts, for one) are added here with the same rules. */
+const PROMO = new Map();   // year -> file, or null when there is none
+let promoV = 0;
+async function loadPromo(a, b){
+  const now = dDate(todayNo()).getUTCFullYear(), y1 = dDate(b).getUTCFullYear();
+  const y0 = Math.max(dDate(a).getUTCFullYear() - 1, histStart != null ? dDate(histStart).getUTCFullYear() : now);   // a discount can cross New Year
+  const want = []; for (let y = y0; y <= y1; y++) if (!PROMO.has(y) || y === now) want.push(y);
+  await Promise.all(want.map(async y => {
+    try {
+      const r = await fetch(DATA_BASE + 'promo/' + y + '.json' + (y === now ? '?h=' + Math.floor(Date.now() / 6e5) : ''), {cache: y === now ? 'no-cache' : 'default'});
+      const j = r.ok ? await r.json() : null, was = PROMO.get(y);
+      if (was && j && was.last === j.last && was.runs.length === j.runs.length) return;
+      if (j && j.runs || !was) { PROMO.set(y, j && j.runs ? j : null); promoV++; anaKey = ''; }
+    } catch (e) { if (!PROMO.has(y)) { PROMO.set(y, null); promoV++; } }
+  }));
+}
+/* every listing ever seen: the archive, the month files that are loaded, and the prices people wrote */
+function knownItems(){
+  const out = new Map();
+  const put = (key, name, ean) => { const i = key.indexOf(':'); out.set(key, {key, st: key.slice(0, i), id: key.slice(i + 1), name, ean}); };
+  for (const y of [...PROMO.keys()].sort()) { const f = PROMO.get(y); if (f) for (const k in f.items) put(k, f.items[k][0], f.items[k][2]); }
+  for (const H of HIST.values()) if (H && H.names) for (const k in H.names) if (!out.has(k)) put(k, H.names[k]);
+  for (const p of S.products) if (Array.isArray(p.ph)) for (const [st] of p.ph) { const key = st + ':@' + p.id; if (!out.has(key)) out.set(key, {key, st, id: '@' + p.id, name: p.name, pid: p.id, manual: true}); }
+  return out;
+}
+/* a price typed by hand has no end date: a hand-written discount is counted for two weeks unless someone writes the next price */
+const HAND_DAYS = 14;
+function handRuns(){
+  const out = [], t = todayNo();
+  for (const p of S.products) {
+    if (!Array.isArray(p.ph) || !p.ph.length) continue;
+    const by = new Map();
+    for (const [st, r, s, at] of p.ph) (by.get(st) || by.set(st, []).get(st)).push([tsDay(at), money(r), money(s)]);
+    for (const [st, raw] of by) {
+      const meta = ((LIVE.data && LIVE.data.stores) || {})[st];
+      if (meta && meta.ok !== false && !meta.stale && st !== 'oba' && liveItem(p, st)) continue;   // the robot reads this price itself
+      raw.sort((x, y) => x[0] - y[0]);
+      const pts = []; raw.forEach((x, i) => { pts.push(x); if (x[2] != null && (i + 1 === raw.length || raw[i + 1][0] > x[0] + HAND_DAYS)) pts.push([x[0] + HAND_DAYS, x[1], null]); });
+      for (const x of promoRuns(pts, t)) out.push([st + ':@' + p.id, x.from, x.to, x.r, x.s, x.flags]);
+    }
+  }
+  return out;
+}
+/* the owner's own brands; everything else is a competitor */
+const ownBrands = () => new Set(Array.isArray(S.settings.ownBrands) && S.settings.ownBrands.length ? S.settings.ownBrands : ['Ulduz', 'La Monde', 'Laran', 'Estella']);
+/* the archive with every line's product, group, brand and campaign, worked out once */
+let packCache = {sig: ''};
+function promoPack(){
+  const F = families(), own = ownBrands(), grp = S.settings.grp || {};
+  const sig = [F.sig, promoV, [...own].join(), JSON.stringify(grp).length, S.settings.grpAt || 0].join('|');
+  if (packCache.sig === sig) return packCache;
+  const names = new Map();   // family -> its names in the shops
+  for (const [key, t] of F.items) { const fk = F.of.get(key); (names.get(fk) || names.set(fk, []).get(fk)).push(t.name); }
+  const tag = new Map();
+  for (const [fk, list] of names) {
+    const vote = f => { const n = new Map(); for (const x of list) { const v = f(x); if (v && v !== 'diger') n.set(v, (n.get(v) || 0) + 1); } return [...n].sort((x, y) => y[1] - x[1])[0]; };
+    let g = null; for (const x of list) { const v = grp[itemNameKey(x)]; if (v && GROUP.has(v)) { g = v; break; } }
+    const gv = g ? null : vote(groupOf), bv = vote(brandOf), b = bv ? bv[0] : '';
+    tag.set(fk, {g: g || (gv ? gv[0] : 'diger'), b, own: own.has(b)});
+  }
+  const lines = []; let first = null; const shops = {};
+  for (const f of PROMO.values()) if (f) { lines.push(...f.runs); for (const [st, [a, b]] of Object.entries(f.shops)) { const s = shops[st] || (shops[st] = [a, b]); s[0] = Math.min(s[0], a); s[1] = Math.max(s[1], b); } }
+  lines.push(...handRuns());
+  const runs = [];
+  for (const [key, from, to, r, s, fl] of lines) {
+    const fk = F.of.get(key); if (!fk) continue;
+    const t = tag.get(fk); if (t.g === 'xaric') continue;
+    runs.push({key, st: key.slice(0, key.indexOf(':')), fk, from, to, r, s, pct: Math.round((1 - s / r) * 100), fl, g: t.g, b: t.b, own: t.own, item: F.items.get(key).name});
+  }
+  /* a campaign: the discounts that begin in one shop at the same time (a day either way, for a day the robot could not read) */
+  const days = new Map();
+  for (const x of runs) { const m = days.get(x.st) || days.set(x.st, new Map()).get(x.st); m.set(x.from, (m.get(x.from) || 0) + 1); }
+  const wave = new Map();
+  for (const [st, m] of days) for (const [d] of [...m].sort((x, y) => y[1] - x[1] || x[0] - y[0])) {
+    if (wave.has(st + d)) continue;
+    for (const e of [d, d - 1, d + 1]) if (m.has(e) && !wave.has(st + e)) wave.set(st + e, d);
+  }
+  const waves = new Map();
+  for (const x of runs) { x.w = x.st + '|' + wave.get(x.st + x.from); (waves.get(x.w) || waves.set(x.w, []).get(x.w)).push(x); }
+  for (const s of Object.values(shops)) first = first == null ? s[0] : Math.min(first, s[0]);
+  packCache = {sig, F, tag, runs, waves, shops, first};
+  return packCache;
+}
+/* when a campaign ran: its first day, and the day most of its products came off sale */
+function waveSpan(list){
+  const ends = new Map(); let from = Infinity, pre = 0, on = 0;
+  for (const x of list) { ends.set(x.to, (ends.get(x.to) || 0) + 1); from = Math.min(from, x.from); if (x.fl & 1) pre++; }
+  const to = [...ends].sort((x, y) => y[1] - x[1] || y[0] - x[0])[0][0];
+  for (const x of list) if (x.to === to && x.fl & 2) on++;
+  return {from, to, pre: pre * 2 > list.length, on: on > 0, days: to - from + 1};
+}
+/* calendar days with a discount somewhere among these lines, each day once */
+const dayCount = (list, a, b) => { const d = new Set(); for (const x of list) for (let i = Math.max(x.from, a); i <= Math.min(x.to, b); i++) d.add(i); return d.size; };
+const avgPct = list => list.length ? Math.round(list.reduce((n, x) => n + x.pct, 0) / list.length) : 0;
+const spanText = (w, year) => `${w.pre ? fmtDayNo(w.from) + ' və əvvəl' : fmtDayNo(w.from)} – ${w.on ? 'davam edir' : fmtDayNo(w.to, year)}`;
+const num = v => String(v).replace(/\B(?=(\d{3})+$)/g, '.');
+const daysText = w => w.pre ? `ən azı ${w.days} gün` : w.on ? `${w.days} gündür` : `${w.days} gün`;
+
 /* ---------- the Analiz page ---------- */
-const ANA = {period: '3m', from: null, to: null, stores: null, path: '', q: '', open: null};
+const ANA = {tab: 'g', period: 'y12', from: null, to: null, stores: null, g: '', b: '', own: '', q: '', open: false};
+const ANA_TABS = [['g', 'Qruplar'], ['w', 'Kampaniyalar'], ['b', 'Markalar'], ['p', 'Məhsullar'], ['r', 'Qiymətlər']];
+const BIG_WAVE = 5;   // fewer products than this starting together is not called a campaign
 let anaKey = '', anaBusy = false, anaAgain = false;
 /* the period asked for, cut to the days the robot has data for */
 function anaRange(){
@@ -2541,21 +2859,22 @@ function periodRange(){
   const t = todayNo(), d = dDate(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
   const first = histStart || t;
   switch (ANA.period) {
-    case 'week': return [t - 6, t];
     case 'month': return [dayNo(y, m, 1), t];
     case 'prev': { const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y; return [dayNo(py, pm, 1), dayNo(y, m, 1) - 1]; }
     case '3m': return [t - 89, t];
     case 'year': return [dayNo(y, 1, 1), t];
+    case 'y12': return [dayNo(m === 12 ? y : y - 1, m === 12 ? 1 : m + 1, 1), t];
     case 'all': return [Math.min(first, t), t];
     default: { const a = dayIso(ANA.from) ?? t - 29, b = dayIso(ANA.to) ?? t; return a <= b ? [a, b] : [b, a]; }
   }
 }
-const PERIODS = [['week', 'Son 7 gün'], ['month', 'Bu ay'], ['prev', 'Keçən ay'], ['3m', 'Son 3 ay'], ['year', 'Bu il'], ['all', 'Hamısı'], ['custom', 'Tarix seç']];
+const PERIODS = [['y12', 'Son 12 ay'], ['month', 'Bu ay'], ['prev', 'Keçən ay'], ['3m', 'Son 3 ay'], ['year', 'Bu il'], ['all', 'Hamısı'], ['custom', 'Tarix seç']];
 function analizShell(){
   return `
     <header class="cat-head ana-head">
       <button class="icon-btn" id="back" aria-label="Geri">${ICON.back}</button>
-      <h1>Analiz</h1>
+      <h1>Bazar analizi</h1>
+      <button class="btn ghost xls" id="a-xls">Excel</button>
     </header>
     <p class="meta" id="meta"></p>
     <div id="ana-filters" class="ana-filters"></div>
@@ -2563,36 +2882,61 @@ function analizShell(){
 }
 function renderAnalizFilters(){
   const f = $('#ana-filters'); if (!f) return;
-  const cat = S.cats.find(c => c.id === 'sirniyyat') || S.cats[0];
-  const paths = new Map();
-  for (const p of S.products) { const ph = pathOf(p); if (!ph.length) continue; paths.set(ph[0], true); if (ph[1]) paths.set(ph[0] + ' › ' + ph[1], true); }
-  const opts = [...paths.keys()].sort((a, b) => collator.compare(a, b));
   const shops = STORES.filter(s => LIVE.idx ? LIVE.idx[s.id] : true);
+  const tops = [...new Set(GROUPS.map(g => g[1]))].filter(Boolean);
+  const brands = [...new Set(packCache.tag ? [...packCache.tag.values()].map(t => t.b) : BRANDS.map(b => b[0]))].filter(Boolean).sort(collator.compare);
+  const said = [ANA.g ? (GROUP.has(ANA.g) ? GROUP.get(ANA.g).name : ANA.g.slice(1) + ' (hamısı)') : 'bütün qruplar', ANA.b || (ANA.own === 'r' ? 'rəqib markalar' : ANA.own === 'o' ? 'bizim markalar' : 'bütün markalar'), ANA.q ? '“' + ANA.q + '”' : ''].filter(Boolean).join(' · ');
   f.innerHTML = `
+    <div class="ana-tabs" role="tablist">${ANA_TABS.map(([k, t]) => `<button role="tab" data-tab="${k}" aria-selected="${ANA.tab === k}">${t}</button>`).join('')}</div>
     <div class="frow" data-key="ana-period">${PERIODS.map(([k, t]) => `<button class="fchip" data-period="${k}" aria-pressed="${ANA.period === k}">${t}</button>`).join('')}</div>
     ${ANA.period === 'custom' ? `<div class="ana-dates"><label>Başlanğıc<input type="date" id="a-from" value="${esc(ANA.from || isoDay(todayNo() - 29))}"></label>
       <label>Son<input type="date" id="a-to" value="${esc(ANA.to || isoDay(todayNo()))}"></label></div>` : ''}
     <div class="frow" data-key="ana-shops"><button class="fchip" data-shop="" aria-pressed="${!ANA.stores}">Bütün mağazalar</button>${shops.map(s =>
       `<button class="fchip" data-shop="${esc(s.id)}" aria-pressed="${!!(ANA.stores && ANA.stores.has(s.id))}">${shopDot(s.id)}${esc(s.name)}</button>`).join('')}</div>
-    <div class="ana-row">
-      <select id="a-path" aria-label="Alt kateqoriya"><option value="">Bütün qruplar</option>${opts.map(o => `<option value="${esc(o)}" ${ANA.path === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
-      <input type="search" id="a-q" placeholder="Məhsul adı" value="${esc(ANA.q)}" aria-label="Məhsul adı">
-    </div>`;
+    <details class="ana-more" ${ANA.open ? 'open' : ''}><summary>Filtr: ${esc(said)}</summary>
+      <div class="ana-row">
+        <select id="a-g" aria-label="Məhsul qrupu"><option value="">Bütün qruplar</option>${tops.map(t => `<optgroup label="${esc(t)}">${GROUPS.filter(g => g[1] === t).length > 1 ? `<option value="*${esc(t)}" ${ANA.g === '*' + t ? 'selected' : ''}>${esc(t)}: hamısı</option>` : ''}${GROUPS.filter(g => g[1] === t).map(g => `<option value="${g[0]}" ${ANA.g === g[0] ? 'selected' : ''}>${esc(g[2])}</option>`).join('')}</optgroup>`).join('')}</select>
+        <select id="a-b" aria-label="Marka"><option value="">Bütün markalar</option>${brands.map(b => `<option ${ANA.b === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+      </div>
+      <div class="ana-row">
+        <select id="a-own" aria-label="Bizim və ya rəqib"><option value="">Bizim və rəqib</option><option value="r" ${ANA.own === 'r' ? 'selected' : ''}>Yalnız rəqiblər</option><option value="o" ${ANA.own === 'o' ? 'selected' : ''}>Yalnız bizim</option></select>
+        <input type="search" id="a-q" placeholder="Məhsul adı" value="${esc(ANA.q)}" aria-label="Məhsul adı">
+      </div>
+      ${S.role === 'owner' ? `<button class="linkish" id="a-ownset">Bizim markalar: ${esc([...ownBrands()].join(', '))}</button>` : ''}
+    </details>`;
+  const row = $('.ana-tabs', f), cur = $('[aria-selected="true"]', row); if (cur) row.scrollLeft = cur.offsetLeft + cur.offsetWidth - row.clientWidth + 24;
+  const again = () => { renderAnalizFilters(); renderAnaliz(true); };
   f.onclick = e => {
+    const tb = e.target.closest('[data-tab]'); if (tb) { ANA.tab = tb.dataset.tab; again(); return; }
+    if (e.target.closest('#a-ownset')) { ownBrandSheet(brands, again); return; }
     const b = e.target.closest('.fchip'); if (!b) return;
-    if (b.dataset.period) { ANA.period = b.dataset.period; renderAnalizFilters(); renderAnaliz(true); return; }
+    if (b.dataset.period) { ANA.period = b.dataset.period; again(); return; }
     if (b.hasAttribute('data-shop')) {
-      const id = b.dataset.shop;
+      const id = b.dataset.shop, x = b.parentNode.scrollLeft;
       if (!id) ANA.stores = null;
       else { const s = new Set(ANA.stores || []); s.has(id) ? s.delete(id) : s.add(id); ANA.stores = s.size ? s : null; }
-      renderAnalizFilters(); renderAnaliz(true);
+      again(); const r = $('[data-key="ana-shops"]', f); if (r) r.scrollLeft = x;
     }
   };
+  $('.ana-more', f).ontoggle = e => { ANA.open = e.target.open; };
   const fr = $('#a-from', f), to = $('#a-to', f);
   if (fr) fr.onchange = () => { ANA.from = fr.value; renderAnaliz(true); };
   if (to) to.onchange = () => { ANA.to = to.value; renderAnaliz(true); };
-  $('#a-path', f).onchange = e => { ANA.path = e.target.value; renderAnaliz(true); };
+  $('#a-g', f).onchange = e => { ANA.g = e.target.value; again(); };
+  $('#a-b', f).onchange = e => { ANA.b = e.target.value; again(); };
+  $('#a-own', f).onchange = e => { ANA.own = e.target.value; again(); };
   let qt; $('#a-q', f).oninput = e => { clearTimeout(qt); qt = setTimeout(() => { ANA.q = e.target.value.trim(); renderAnaliz(true); }, 250); };
+}
+/* which brands are the owner's: the rest count as competitors */
+function ownBrandSheet(brands, done){
+  const own = ownBrands();
+  const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Bizim markalar"><div class="grab"></div>
+    <div class="sheet-bar"><h2>Bizim markalar</h2><button class="icon-btn" data-close aria-label="Bağla">${ICON.close}</button></div>
+    <p class="sub">Seçilənlər “bizim”, qalanları rəqib sayılır.</p>
+    <div class="ob-list">${brands.map(b => `<label><input type="checkbox" value="${esc(b)}" ${own.has(b) ? 'checked' : ''}>${esc(b)}</label>`).join('')}</div>
+    <button class="btn wide" id="ob-save">Yadda saxla</button></div></div>`);
+  pushOverlay(node);
+  $('#ob-save', node).onclick = () => { const l = $$('.ob-list input:checked', node).map(x => x.value); saveSettings({ownBrands: l}); S.settings.ownBrands = l; closeTop(); done(); };
 }
 function robotLine(){
   const d = LIVE.data; if (!d) return 'Robotun məlumatı hələ yoxdur.';
@@ -2607,20 +2951,24 @@ async function renderAnaliz(force){
   if (!$('#ana-filters').childElementCount) renderAnalizFilters();
   if (histStart == null) await loadHistIndex();
   if (S.route.name !== 'analiz' || !$('#content')) return;
-  const [a, b] = anaRange(), months = monthsBetween(a, b);
-  const key = [a, b, ANA.stores ? [...ANA.stores].join(',') : '', ANA.path, ANA.q, LIVE.v, S.products.length].join('|');
+  const [a, b] = anaRange();
+  const key = [ANA.tab, a, b, ANA.stores ? [...ANA.stores].join(',') : '', ANA.g, ANA.b, ANA.own, ANA.q, LIVE.v, S.products.length].join('|');
   if (!force && key === anaKey && $('#content').childElementCount) return;
   if (anaBusy) { anaAgain = true; return; }
   anaBusy = true;
   try {
     let box = $('#content'); box.classList.add('busy');
     if (!box.childElementCount) box.innerHTML = '<div class="loading">Yüklənir…</div>';
-    await Promise.all([loadHist(months), histStart == null ? loadHistIndex() : null]);
+    await loadPromo(a, b);
+    /* price changes need the month files, which are large: the last three months are enough for the list */
+    if (ANA.tab === 'r') await loadHist(monthsBetween(Math.max(a, b - 91), b));
     box = $('#content');   // the page may have been drawn again while the files loaded
     if (!box || S.route.name !== 'analiz') return;
+    const D = anaData(a, b);
     anaKey = key;
-    box.innerHTML = analizBody(a, b, months);
-    bindCharts(box); bindAnaliz(box);
+    box.innerHTML = anaBody(D);
+    bindCharts(box); bindAnaliz(box, D);
+    if ($('#a-xls')) $('#a-xls').onclick = () => exportPromo(D);
   } finally {
     anaBusy = false; const bx = $('#content'); if (bx) bx.classList.remove('busy');
     if (anaAgain) { anaAgain = false; setTimeout(() => renderAnaliz(), 0); }
@@ -2634,101 +2982,281 @@ function buckets(a, b){
     for (let d = a; d <= b; d += 7) { const e = Math.min(b, d + 6); out.push({a: d, b: e, short: fmtDayNo(d), long: fmtDayNo(d) + ' – ' + fmtDayNo(e, true)}); }
     return out;
   }
-  for (const m of monthsBetween(a, b)) { const [y, mo] = m.split('-').map(Number); const s = Math.max(a, dayNo(y, mo, 1)), e = Math.min(b, dayNo(mo === 12 ? y + 1 : y, mo === 12 ? 1 : mo + 1, 1) - 1);
-    out.push({a: s, b: e, short: MONTHS[mo - 1], long: MONTHS[mo - 1] + ' ' + y}); }
+  return monthCols(a, b);
+}
+function monthCols(a, b){
+  return monthsBetween(a, b).map(m => { const [y, mo] = m.split('-').map(Number);
+    return {a: Math.max(a, dayNo(y, mo, 1)), b: Math.min(b, dayNo(mo === 12 ? y + 1 : y, mo === 12 ? 1 : mo + 1, 1) - 1), short: MONTHS[mo - 1], long: MONTHS[mo - 1] + ' ' + y}; });
+}
+/* months across; more than twelve of them are shown as years */
+function timeCols(a, b){
+  const m = monthCols(a, b); if (m.length <= 12) return m;
+  const out = []; for (let y = dDate(a).getUTCFullYear(); y <= dDate(b).getUTCFullYear(); y++) out.push({a: Math.max(a, dayNo(y, 1, 1)), b: Math.min(b, dayNo(y, 12, 31)), short: String(y), long: String(y)});
   return out;
 }
-function analizBody(a, b, months){
-  const stores = ANA.stores, q = norm(ANA.q);
-  const {items, last} = timelines(months, stores);
-  if (!items.size) return `<div class="empty-state ana-empty"><p><b>Tarixçə hələ toplanır.</b></p>
-    <p>Robot hər səhər marketlərin saytlarına baxıb qiymətləri yazır. İlk günlərdən sonra burada endirimlər, qiymət dəyişiklikləri və qrafiklər görünəcək.</p></div>`;
-  const end = Math.min(b, last != null ? last : b);
-  /* items grouped by product */
-  const groups = new Map(), F = families();
-  for (const t of items.values()) {
-    const [gk, fi] = famOf(F, t), p = fi.p;
-    if (ANA.path) { const ph = p ? pathOf(p).join(' › ') : ''; if (!ph.startsWith(ANA.path)) continue; }
-    const name = fi.name;
-    if (q && !fi.text.includes(q)) continue;
-    let g = groups.get(gk); if (!g) { g = {key: gk, p, name, items: [], promos: [], moves: []}; groups.set(gk, g); }
-    const st = itemStory(t, a, end);
-    g.items.push(t);
-    for (const x of st.promos) g.promos.push({...x, st: t.st});
-    for (const x of st.moves) g.moves.push({...x, st: t.st});
+/* everything the page needs for the chosen period and filters */
+function anaData(a, b){
+  const P = promoPack(), q = norm(ANA.q);
+  const inG = g => !ANA.g || (ANA.g[0] === '*' ? GROUP.get(g).top === ANA.g.slice(1) : g === ANA.g);
+  const okTag = t => t.g !== 'xaric' && inG(t.g) && (!ANA.b || t.b === ANA.b) && (!ANA.own || t.own === (ANA.own === 'o'));
+  const okFam = new Map(); const fam = fk => { let v = okFam.get(fk); if (v === undefined) okFam.set(fk, v = okTag(P.tag.get(fk)) && (!q || P.F.info.get(fk).text.includes(q))); return v; };
+  const runs = P.runs.filter(x => x.from <= b && x.to >= a && (!ANA.stores || ANA.stores.has(x.st)) && fam(x.fk));
+  /* the products followed in these shops, sold or not at a discount */
+  const seen = new Map();
+  for (const [key, t] of P.F.items) { if (ANA.stores && !ANA.stores.has(t.st)) continue; const fk = P.F.of.get(key); if (fam(fk)) seen.set(fk, P.tag.get(fk)); }
+  const end = Math.min(b, Math.max(...Object.values(P.shops).map(s => s[1]), a));
+  return {P, a, b, end, runs, seen, cols: timeCols(a, end), waves: spansOf(runs, P)};
+}
+/* campaign -> its span in the whole shop (not only the filtered products) */
+function spansOf(runs, P){ const m = new Map(); for (const x of runs) if (!m.has(x.w)) m.set(x.w, waveSpan(P.waves.get(x.w))); return m; }
+/* figures by group ('g') or brand ('b'): how many campaigns, in which months and shops, how many products */
+function byDim(D, dim){
+  const m = new Map(), start = w => Math.max(D.waves.get(w).from, D.a);
+  for (const x of D.runs) {
+    const k = x[dim]; if (!k) continue;
+    let s = m.get(k); if (!s) m.set(k, s = {key: k, runs: [], fams: new Set(), waves: new Set(), shops: new Map(), cols: D.cols.map(() => ({w: new Set(), n: 0, sum: 0}))});
+    s.runs.push(x); s.fams.add(x.fk); s.waves.add(x.w); (s.shops.get(x.st) || s.shops.set(x.st, new Set()).get(x.st)).add(x.w);
+    const d = start(x.w), c = s.cols[Math.max(0, D.cols.findIndex(c => d >= c.a && d <= c.b))]; c.w.add(x.w); c.n++; c.sum += x.pct;
   }
-  const gl = [...groups.values()];
-  if (!gl.length) return `<div class="empty-state ana-empty"><p>Bu seçimə uyğun məhsul tapılmadı.</p></div>`;
-  const shopIds = [...new Set(gl.flatMap(g => g.items.map(t => t.st)))].sort((x, y) => storeSlot(x) - storeSlot(y));
-  /* headline figures */
-  const onPromo = gl.filter(g => g.promos.length), inBase = gl.filter(g => g.p).length;
-  const pcts = onPromo.flatMap(g => g.promos.map(x => x.pct));
-  const avgPct = pcts.length ? Math.round(pcts.reduce((s, v) => s + v, 0) / pcts.length) : 0;
-  const ups = gl.flatMap(g => g.moves).filter(m => m.to > m.from).length, downs = gl.flatMap(g => g.moves).filter(m => m.to < m.from).length;
-  /* charts over time */
-  const bk = buckets(a, end);
-  const perShop = shopIds.map(st => {
-    const cnt = bk.map(() => new Set()), sum = bk.map(() => 0), num = bk.map(() => 0);
-    for (const g of gl) for (const x of g.promos) {
-      if (x.st !== st) continue;
-      bk.forEach((u, i) => { if (x.from <= u.b && x.to >= u.a) { if (!cnt[i].has(g.key)) { cnt[i].add(g.key); sum[i] += x.pct; num[i]++; } } });
-    }
-    return {id: st, name: storeName(st), n: cnt.map(c => c.size), pct: sum.map((s, i) => num[i] ? Math.round(s / num[i]) : null)};
-  });
-  const width = Math.min(760, (($('#content') || {}).clientWidth || 600));
-  const chart1 = lineChart('a-count', bk, perShop.map(s => ({id: s.id, name: s.name, vals: s.n})), {width, label: 'Endirimdəki məhsul sayı', tip: v => v + ' məhsul'});
-  const chart2 = lineChart('a-pct', bk, perShop.map(s => ({id: s.id, name: s.name, vals: s.pct})), {width, label: 'Orta endirim faizi', fmt: v => Math.round(v) + '%'});
-  /* the products that went on sale most */
-  const rank = onPromo.map(g => {
-    const days = g.promos.reduce((s, x) => s + x.to - x.from + 1, 0), maxPct = Math.max(...g.promos.map(x => x.pct));
-    const lastDay = Math.max(...g.promos.map(x => x.to));
-    return {g, n: g.promos.length, days, maxPct, lastDay, shops: [...new Set(g.promos.map(x => x.st))].sort((x, y) => storeSlot(x) - storeSlot(y))};
-  }).sort((x, y) => y.n - x.n || y.days - x.days || y.maxPct - x.maxPct);
-  /* calendar: months (or weeks) across, products down */
-  const cols = (end - a + 1) > 62 ? monthsBetween(a, end).map(m => { const [y, mo] = m.split('-').map(Number); return {a: Math.max(a, dayNo(y, mo, 1)), b: Math.min(end, dayNo(mo === 12 ? y + 1 : y, mo === 12 ? 1 : mo + 1, 1) - 1), short: MONTHS[mo - 1], long: MONTHS[mo - 1] + ' ' + y}; })
-    : bk.length > 14 ? buckets(a, end).filter((_, i) => i % 7 === 0).map(u => ({a: u.a, b: Math.min(end, u.a + 6), short: fmtDayNo(u.a), long: fmtDayNo(u.a) + ' – ' + fmtDayNo(Math.min(end, u.a + 6), true)})) : bk;
-  const calRows = rank.slice(0, 40).map(r => {
-    const cells = cols.map(c => {
-      const hits = r.g.promos.filter(x => x.from <= c.b && x.to >= c.a);
-      if (!hits.length) return `<span class="hc" title=""></span>`;
-      const mx = Math.max(...hits.map(x => x.pct));
-      const tip = c.long + ': ' + [...new Set(hits.map(x => x.st))].map(st => storeName(st) + ' ' + Math.max(...hits.filter(x => x.st === st).map(x => x.pct)) + '%').join(', ');
-      return `<span class="hc on" style="background:${heatOf(mx)}" title="${esc(tip)}" tabindex="0" aria-label="${esc(tip)}"></span>`;
-    }).join('');
-    return `<button class="hname" data-g="${esc(r.g.key)}">${r.shops.map(shopDot).join('')}${esc(r.g.name)}</button>${cells}`;
-  }).join('');
-  const moves = gl.flatMap(g => g.moves.map(m => ({...m, g}))).sort((x, y) => y.day - x.day).slice(0, 60);
-  return `
-    <div class="kpis">
-      <div class="kpi"><span>İzlənən məhsul</span><b>${gl.length.toLocaleString('az')}</b><small>${inBase.toLocaleString('az')} bazada, ${(gl.length - inBase).toLocaleString('az')} yalnız marketlərdə</small></div>
-      <div class="kpi"><span>Endirimə düşən</span><b>${onPromo.length.toLocaleString('az')}</b></div>
-      <div class="kpi"><span>Orta endirim</span><b>${avgPct}%</b></div>
-      <div class="kpi"><span>Qiyməti dəyişən</span><b>${(ups + downs).toLocaleString('az')}</b><small>${ups} artım · ${downs} azalma</small></div>
-    </div>
-    <section class="ana-card"><h3>Endirimdəki məhsul sayı</h3><p class="sub">${bk[0].a === bk[0].b ? 'Gün üzrə' : 'Həftə üzrə'}, hər mağaza ayrıca</p>${chart1}</section>
-    <section class="ana-card"><h3>Orta endirim faizi</h3><p class="sub">Endirimdə olan məhsulların orta endirimi</p>${chart2}</section>
-    <section class="ana-card"><h3>Endirim təqvimi</h3><p class="sub">Hər xana həmin dövrdə ən böyük endirimdir. Toxunsanız mağaza və faiz görünür.</p>
-      ${calRows ? `<div class="heat" style="--cols:${cols.length}"><span></span>${cols.map(c => `<span class="hcol">${esc(c.short)}</span>`).join('')}${calRows}</div>
-      <div class="hlegend"><span>Endirim</span>${HEAT.map(([lim], i) => `<i style="background:${HEAT[i][1]}"></i><small>${i === HEAT.length - 1 ? '50%+' : (i * 10) + '–' + lim + '%'}</small>`).join('')}</div>
-      <p class="tip-line" id="heat-tip" aria-live="polite"></p>` : '<p class="sub">Bu dövrdə endirim olmayıb.</p>'}</section>
-    <section class="ana-card"><h3>Ən çox endirimə düşənlər</h3>
-      ${rank.length ? `<table class="atable"><thead><tr><th>Məhsul</th><th>Dəfə</th><th>Gün</th><th>Ən çox</th><th>Son</th></tr></thead><tbody>
-      ${rank.slice(0, 100).map(r => `<tr data-g="${esc(r.g.key)}"><td><span class="nm">${esc(r.g.name)}</span><span class="shops">${r.shops.map(st => shopDot(st) + esc(storeName(st))).join(' ')}</span></td>
-        <td>${r.n}</td><td>${r.days}</td><td>${r.maxPct}%</td><td>${fmtDayNo(r.lastDay)}</td></tr>`).join('')}</tbody></table>` : '<p class="sub">Bu dövrdə endirim olmayıb.</p>'}</section>
-    <section class="ana-card"><h3>Endirimsiz qiymət dəyişiklikləri</h3>
+  const all = new Map(); for (const t of D.seen.values()) if (t[dim]) all.set(t[dim], (all.get(t[dim]) || 0) + 1);
+  for (const s of m.values()) { s.n = s.waves.size; s.total = all.get(s.key) || s.fams.size; s.avg = avgPct(s.runs); }
+  return [...m.values()].sort((x, y) => y.n - x.n || y.runs.length - x.runs.length);
+}
+const dimName = (dim, k) => dim === 'g' ? GROUP.get(k).name : k;
+const shopCounts = (shops, max = 9) => { const l = [...shops].map(([st, w]) => [st, w.size]).sort((x, y) => y[1] - x[1]);
+  return l.slice(0, max).map(([st, n]) => `<span>${shopDot(st)}${esc(storeName(st))} ${n}</span>`).join('') + (l.length > max ? `<span>+${l.length - max}</span>` : ''); };
+function dimCards(D, dim, list){
+  return `<div class="gcs">${list.map(s => `<button class="gc" data-dim="${dim}" data-key="${esc(s.key)}">
+    <span class="gc-h"><b>${esc(dimName(dim, s.key))}${dim === 'b' && ownBrands().has(s.key) ? ' <em>bizim</em>' : ''}</b><strong>${num(s.n)} dəfə</strong></span>
+    <span class="gc-m" style="--cols:${D.cols.length}">${s.cols.map((c, i) => `<span><b>${c.w.size || '·'}</b><i style="background:${c.n ? heatOf(c.sum / c.n) : 'var(--line)'}"></i><small>${D.cols[i].short}</small></span>`).join('')}</span>
+    <span class="gc-s">${num(s.fams.size)} məhsul endirimdə olub (izlənən ${num(s.total)}) · orta ${s.avg}%</span>
+    <span class="gc-s shops">${shopCounts(s.shops)}</span></button>`).join('')}</div>`;
+}
+/* the period in a few sentences */
+/* sold by many sellers, most of its "discounts" never end: left out where shops are ranked against each other */
+const MARKETPLACE = new Set(['birmarket']);
+function anaBrief(D, groups){
+  const {runs} = D; if (!runs.length) return '';
+  const fams = new Set(runs.map(x => x.fk)), big = [...D.waves].filter(([w]) => D.P.waves.get(w).length >= BIG_WAVE);
+  const per = new Map(); for (const [w] of big) { const st = w.split('|')[0]; if (!MARKETPLACE.has(st)) per.set(st, (per.get(st) || 0) + 1); }
+  const shop = [...per].sort((x, y) => y[1] - x[1])[0];
+  const depth = [...new Set(runs.map(x => x.st))].filter(st => !MARKETPLACE.has(st) && D.P.shops[st] && D.end - D.P.shops[st][0] >= 13).map(st => [st, avgPct(runs.filter(x => x.st === st)), runs.filter(x => x.st === st).length]).filter(x => x[2] >= 10).sort((x, y) => y[1] - x[1])[0];
+  const br = byDim(D, 'b').filter(s => !ownBrands().has(s.key)).sort((x, y) => y.runs.length - x.runs.length)[0];
+  const now = runs.filter(x => x.fl & 2).length, g = groups[0];
+  const L = [`${num(fams.size)} məhsul ${num(runs.length)} dəfə endirimə düşüb, orta endirim ${avgPct(runs)}%.`];
+  if (g && groups.length > 1) L.push(`Ən tez-tez endirim olan qrup <b>${esc(dimName('g', g.key))}</b>: ${num(g.n)} dəfə.`);
+  if (shop) L.push(`Ən çox kampaniya edən market <b>${esc(storeName(shop[0]))}</b>: ${shop[1]} kampaniya.${depth && depth[0] !== shop[0] ? ` Ən dərin endirim <b>${esc(storeName(depth[0]))}</b>: orta ${depth[1]}%.` : ''}`);
+  if (br && !ANA.b) L.push(`Ən çox endirimdə olan rəqib marka <b>${esc(br.key)}</b>: ${num(br.fams.size)} məhsul, orta ${br.avg}%.`);
+  if (now) L.push(`Hazırda ${num(now)} endirim davam edir.`);
+  return `<section class="ana-card brief"><h3>Qısa nəticə</h3>${L.map(x => `<p>${x}</p>`).join('')}</section>`;
+}
+function rangeNote(D){
+  const [a] = periodRange(), late = Object.entries(D.P.shops).filter(([, s]) => s[0] > D.a + 1).map(([st, s]) => `${storeName(st)} (${fmtDayNo(s[0])})`);
+  return `<p class="range">${fmtDayNo(D.a, true)} – ${fmtDayNo(D.end, true)}${a < D.a ? ' (yaddaş ' + fmtDayNo(D.a) + ' tarixindən başlayır)' : ''}${late.length ? '. Sonradan qoşulub: ' + esc(late.join(', ')) : ''}</p>`;
+}
+const HOW = `<details class="how"><summary>“Dəfə” necə sayılır?</summary><p>Bir marketdə eyni vaxtda başlayan endirimlər bir dəfə sayılır. Məsələn, Araz 18 noyabrda 8 vaflini birdən endiribsə, bu, vafli üçün 1 dəfədir.</p>
+  <p>Məhsul üçün fasiləsiz endirimdə qaldığı dövr 1 dəfədir. Endirimli qiymət 5%-dən çox dəyişəndə yeni endirim sayılır. Məhsul satışdan 7 günə qədər çıxıb eyni endirimlə qayıdanda sayılmır.</p>
+  <p>Rəng orta endirim faizini göstərir: tünd rəng dərin endirimdir. Əl ilə yazılan endirim 14 gün sayılır.</p></details>`;
+function anaBody(D){
+  if (![...PROMO.values()].some(Boolean)) return `<div class="empty-state ana-empty"><p><b>Endirim arxivi hələ hazır deyil.</b></p><p>Robot növbəti işləmədə onu yaradacaq.</p></div>`;
+  if (ANA.tab === 'r') return rangeNote(D) + pricesBody(D);
+  if (!D.runs.length) return rangeNote(D) + `<div class="empty-state ana-empty"><p>Bu seçimə uyğun endirim tapılmadı.</p></div>`;
+  if (ANA.tab === 'w') return rangeNote(D) + wavesBody(D);
+  if (ANA.tab === 'p') return rangeNote(D) + productsBody(D);
+  const groups = byDim(D, 'g');
+  if (ANA.tab === 'b') { const l = byDim(D, 'b').sort((x, y) => y.runs.length - x.runs.length); return rangeNote(D) + (l.length ? dimCards(D, 'b', l.slice(0, 60)) : '<p class="sub">Bu seçimdə tanınan marka yoxdur.</p>') + HOW; }
+  return rangeNote(D) + anaBrief(D, groups) + dimCards(D, 'g', groups) + HOW;
+}
+/* bars over time: one row per shop, one bar per campaign, darker = deeper */
+function gantt(id, D, rows, width){
+  const L = 84, R = 6, W = Math.max(300, width), n = D.end - D.a + 1, px = d => L + (d - D.a) * (W - L - R) / n;
+  let y = 18, g = '';
+  D.cols.forEach((c, i) => { const x = px(c.a), wide = (c.b - c.a + 1) * (W - L - R) / n; g += `<line class="grid" x1="${x}" x2="${x}" y1="14" y2="%H%"/>`; if (wide > 22 || (D.cols.length > 6 && i % 2 === 0)) g += `<text class="tick" x="${x + 3}" y="10">${esc(c.short)}</text>`; });
+  for (const [st, bars] of rows) {
+    const lanes = [];
+    const placed = bars.slice().sort((p, q) => p.from - q.from).map(b => { let k = lanes.findIndex(e => e < b.from); if (k < 0) { k = lanes.length; lanes.push(0); } lanes[k] = b.to; return {...b, k}; });
+    const h = lanes.length * 13 + 9;
+    g += `<text class="glab" x="0" y="${y + h / 2 + 1}">${esc(storeName(st))}</text>` + placed.map(b => {
+      const x0 = px(Math.max(b.from, D.a)), x1 = px(Math.min(b.to, D.end) + 1);
+      return `<rect class="gb" x="${x0.toFixed(1)}" y="${y + 4 + b.k * 13}" width="${Math.max(3, x1 - x0 - 1.5).toFixed(1)}" height="10" rx="3" style="fill:${heatOf(b.pct)}" tabindex="0" data-tip="${esc(b.tip)}" ${b.w ? `data-w="${esc(b.w)}"` : ''} aria-label="${esc(b.tip)}"/>`; }).join('');
+    y += h; g += `<line class="grid" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;
+  }
+  return `<svg class="gantt" viewBox="0 0 ${W} ${y + 2}" width="${W}" height="${y + 2}" role="img" aria-label="Endirim dövrləri">${g.replaceAll('%H%', y)}</svg><p class="tip-line" data-tipline aria-live="polite">Zolağa toxunun: tarix və faiz görünür.</p>`;
+}
+const heatLegend = () => `<div class="hlegend"><span>Endirim</span>${HEAT.map(([lim], i) => `<i style="background:${HEAT[i][1]}"></i><small>${i === HEAT.length - 1 ? '50%+' : (i * 10) + '–' + lim + '%'}</small>`).join('')}</div>`;
+const pageWidth = () => Math.min(732, (($('#content') || {}).clientWidth || 360) - 30);
+/* the campaigns among some runs, newest first */
+function waveList(D, runs){
+  const m = new Map(); for (const x of runs) (m.get(x.w) || m.set(x.w, []).get(x.w)).push(x);
+  return [...m].map(([w, list]) => ({w, st: w.split('|')[0], list, all: D.P.waves.get(w).length, ...waveSpan(list), pct: avgPct(list), max: Math.max(...list.map(x => x.pct))})).sort((x, y) => y.from - x.from || y.list.length - x.list.length);
+}
+const shopRows = list => { const m = new Map(); for (const w of list) (m.get(w.st) || m.set(w.st, []).get(w.st)).push({from: w.from, to: w.to, pct: w.pct, w: w.w, tip: `${storeName(w.st)}: ${spanText(w)}, ${w.list.length} məhsul, orta ${w.pct}%`}); return [...m].sort((x, y) => storeSlot(x[0]) - storeSlot(y[0]) || (x[0] < y[0] ? -1 : 1)); };
+const topOf = (list, f, n) => { const m = new Map(); for (const x of list) { const k = f(x); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((x, y) => y[1] - x[1]).slice(0, n); };
+function wavesBody(D){
+  const all = waveList(D, D.runs), big = all.filter(w => w.all >= BIG_WAVE), small = all.length - big.length;
+  if (!big.length) return `<div class="empty-state ana-empty"><p>Bu seçimdə ${BIG_WAVE} və daha çox məhsulluq kampaniya yoxdur.</p></div>`;
+  const per = new Map(); for (const w of big) if (!w.pre && !w.on) (per.get(w.st) || per.set(w.st, []).get(w.st)).push(w.days);
+  const len = [...per].filter(([, d]) => d.length >= 2).map(([st, d]) => { d.sort((x, y) => x - y); return `${storeName(st)} ${d[d.length >> 1]} gün`; });
+  return `<section class="ana-card"><h3>Kampaniya təqvimi</h3><p class="sub">${num(big.length)} kampaniya. Hər zolaq bir marketdə eyni vaxtda başlayan endirimlərdir.</p>${gantt('w', D, shopRows(big), pageWidth())}${heatLegend()}
+    ${len.length ? `<p class="sub">Adi müddət: ${esc(len.join(', '))}.</p>` : ''}${big.some(w => MARKETPLACE.has(w.st)) ? '<p class="sub">Birmarket satıcı platformasıdır, oradakı endirimlərin çoxu daimidir.</p>' : ''}</section>
+    <div class="gcs">${big.map(w => `<button class="gc" data-wave="${esc(w.w)}"><span class="gc-h"><b>${shopDot(w.st)}${esc(storeName(w.st))}</b><strong>${num(w.list.length)} məhsul</strong></span>
+      <span class="gc-s dark">${spanText(w, true)} · ${daysText(w)} · orta ${w.pct}%, ən çox ${w.max}%</span>
+      <span class="gc-s">${topOf(w.list, x => x.g, 4).map(([g, n]) => esc(GROUP.get(g).name) + ' ' + n).join(' · ')}</span>
+      <span class="gc-s">${topOf(w.list, x => x.b, 5).map(([b, n]) => esc(b) + ' ' + n).join(' · ')}</span></button>`).join('')}</div>
+    ${small ? `<p class="sub">${BIG_WAVE} məhsuldan az olan ${num(small)} kiçik endirim burada göstərilmir. Onlar qrup və məhsul sayına daxildir.</p>` : ''}`;
+}
+/* one line per product: how many times, how many days, how deep, the last price */
+function productRank(D, runs){
+  const m = new Map(); for (const x of runs) (m.get(x.fk) || m.set(x.fk, []).get(x.fk)).push(x);
+  return [...m].map(([fk, list]) => { const last = list.reduce((p, x) => x.from > p.from ? x : p);
+    return {fk, name: D.P.F.info.get(fk).name, list, n: list.length, days: dayCount(list, D.a, D.end), max: Math.max(...list.map(x => x.pct)), last, shops: [...new Set(list.map(x => x.st))].sort((x, y) => storeSlot(x) - storeSlot(y))}; })
+    .sort((x, y) => y.n - x.n || y.days - x.days || y.max - x.max);
+}
+const productTable = (list, max) => `<table class="atable"><thead><tr><th>Məhsul</th><th>Dəfə</th><th>Gün</th><th>Ən çox</th><th>Son qiymət</th></tr></thead><tbody>
+  ${list.slice(0, max).map(r => `<tr data-g="${esc(r.fk)}"><td><span class="nm">${esc(r.name)}</span><span class="shops">${r.shops.map(st => shopDot(st) + esc(storeName(st))).join(' ')}</span></td>
+    <td>${r.n}</td><td>${r.days}</td><td>${r.max}%</td><td>${fmtPrice(r.last.s)}<s>${fmtPrice(r.last.r)}</s></td></tr>`).join('')}</tbody></table>${list.length > max ? `<p class="sub">İlk ${max} məhsul göstərilir, cəmi ${num(list.length)}. Hamısı Excel-dədir.</p>` : ''}`;
+function productsBody(D){
+  const rank = productRank(D, D.runs);
+  const wk = D.end - D.a + 1 <= 62, cols = !wk ? D.cols : (() => { const o = []; for (let d = D.a; d <= D.end; d += 7) { const e = Math.min(D.end, d + 6); o.push({a: d, b: e, short: fmtDayNo(d), long: fmtDayNo(d) + ' – ' + fmtDayNo(e)}); } return o; })();
+  const rows = rank.slice(0, 40).map(r => `<button class="hname" data-g="${esc(r.fk)}">${r.shops.map(shopDot).join('')}${esc(r.name)}</button>` + cols.map(c => {
+    const hits = r.list.filter(x => x.from <= c.b && x.to >= c.a); if (!hits.length) return '<span class="hc"></span>';
+    const tip = r.name + ', ' + c.long + ': ' + [...new Set(hits.map(x => x.st))].map(st => storeName(st) + ' ' + Math.max(...hits.filter(x => x.st === st).map(x => x.pct)) + '%').join(', ');
+    return `<span class="hc on" style="background:${heatOf(Math.max(...hits.map(x => x.pct)))}" title="${esc(tip)}" tabindex="0" aria-label="${esc(tip)}"></span>`; }).join('')).join('');
+  return `<section class="ana-card"><h3>Ən çox endirimə düşənlər</h3><p class="sub">Dəfə seçilən marketlərin cəmidir, gün isə ən azı bir marketdə endirimdə olduğu gündür. Məhsula toxunsanız, tam tarixçəsi açılır.</p>${productTable(rank, 100)}</section>
+    <section class="ana-card"><h3>Endirim təqvimi</h3><p class="sub">Hər xana həmin dövrdə ən böyük endirimdir.</p><div class="heat" style="--cols:${cols.length}"><span></span>${cols.map(c => `<span class="hcol">${esc(c.short)}</span>`).join('')}${rows}</div>${heatLegend()}<p class="tip-line" data-tipline aria-live="polite"></p></section>`;
+}
+/* counts over time, and regular prices that moved */
+function pricesBody(D){
+  const bk = buckets(D.a, D.end), ids = [...new Set(D.runs.map(x => x.st))].sort((x, y) => storeSlot(x) - storeSlot(y));
+  const per = ids.map(st => { const mine = D.runs.filter(x => x.st === st); const n = [], pct = [];
+    for (const u of bk) { const h = mine.filter(x => x.from <= u.b && x.to >= u.a); n.push(new Set(h.map(x => x.fk)).size); pct.push(h.length ? avgPct(h) : null); } return {id: st, name: storeName(st), n, pct}; });
+  const width = pageWidth(), unit = bk[0].a === bk[0].b ? 'Gün üzrə' : bk[0].b - bk[0].a < 8 ? 'Həftə üzrə' : 'Ay üzrə';
+  const from = Math.max(D.a, D.b - 91), moves = [], {items} = timelines(monthsBetween(from, D.b), ANA.stores);
+  for (const t of items.values()) { const fk = D.P.F.of.get(t.key); if (!fk || !D.seen.has(fk)) continue; for (const m of itemStory(t, from, D.end).moves) moves.push({...m, st: t.st, fk}); }
+  const ups = moves.filter(m => m.to > m.from).length; moves.sort((x, y) => y.day - x.day || Math.abs(y.to / y.from - 1) - Math.abs(x.to / x.from - 1));
+  return `<div class="kpis"><div class="kpi"><span>İzlənən məhsul</span><b>${num(D.seen.size)}</b></div><div class="kpi"><span>Adi qiyməti dəyişən</span><b>${num(moves.length)}</b><small>${num(ups)} artım · ${num(moves.length - ups)} azalma</small></div></div>
+    ${ids.length ? `<section class="ana-card"><h3>Endirimdəki məhsul sayı</h3><p class="sub">${unit}, hər mağaza ayrıca</p>${lineChart('a-count', bk, per.map(s => ({id: s.id, name: s.name, vals: s.n})), {width, label: 'Endirimdəki məhsul sayı', tip: v => v + ' məhsul'})}</section>
+    <section class="ana-card"><h3>Orta endirim faizi</h3><p class="sub">Endirimdə olan məhsulların orta endirimi</p>${lineChart('a-pct', bk, per.map(s => ({id: s.id, name: s.name, vals: s.pct})), {width, label: 'Orta endirim faizi', fmt: v => Math.round(v) + '%'})}</section>` : ''}
+    <section class="ana-card"><h3>Adi qiyməti dəyişənlər</h3><p class="sub">Endirim yox, rəf qiymətinin özü dəyişib (son 3 ay).</p>
       ${moves.length ? `<table class="atable"><thead><tr><th>Məhsul</th><th>Köhnə</th><th>Yeni</th><th>Fərq</th><th>Tarix</th></tr></thead><tbody>
-      ${moves.map(m => `<tr data-g="${esc(m.g.key)}"><td><span class="nm">${esc(m.g.name)}</span><span class="shops">${shopDot(m.st)}${esc(storeName(m.st))}</span></td>
-        <td>${fmtPrice(m.from)}</td><td>${fmtPrice(m.to)}</td><td class="${m.to > m.from ? 'up' : 'down'}">${m.to > m.from ? '▲ +' : '▼ '}${Math.round((m.to / m.from - 1) * 100)}%</td><td>${fmtDayNo(m.day)}</td></tr>`).join('')}</tbody></table>` : '<p class="sub">Bu dövrdə endirimsiz qiymət dəyişməyib.</p>'}</section>`;
+      ${moves.slice(0, 80).map(m => `<tr data-g="${esc(m.fk)}"><td><span class="nm">${esc(D.P.F.info.get(m.fk).name)}</span><span class="shops">${shopDot(m.st)}${esc(storeName(m.st))}</span></td>
+        <td>${fmtPrice(m.from)}</td><td>${fmtPrice(m.to)}</td><td class="${m.to > m.from ? 'up' : 'down'}">${m.to > m.from ? '▲ +' : '▼ '}${Math.round((m.to / m.from - 1) * 100)}%</td><td>${fmtDayNo(m.day)}</td></tr>`).join('')}</tbody></table>` : '<p class="sub">Bu dövrdə adi qiymət dəyişməyib.</p>'}</section>`;
 }
-function bindAnaliz(box){
+function bindTips(root){
+  const line = $('[data-tipline]', root); if (!line) return;
+  $$('.gb, .hc.on', root).forEach(c => { const f = () => { line.textContent = c.getAttribute('aria-label'); }; c.onfocus = f; c.onpointerenter = f; c.onclick = f; });
+}
+const openFam = fk => openHistory(S.products.find(x => x.id === fk), fk);
+function bindAnaliz(box, D){
   box.onclick = e => {
-    const row = e.target.closest('[data-g]'); if (!row) return;
-    const key = row.dataset.g, p = S.products.find(x => x.id === key);
-    openHistory(p, key);
+    const d = e.target.closest('[data-dim]'); if (d) { openDim(D, d.dataset.dim, d.dataset.key); return; }
+    const w = e.target.closest('button[data-wave]'); if (w) { openWave(D, w.dataset.wave); return; }
+    const row = e.target.closest('[data-g]'); if (row) openFam(row.dataset.g);
   };
-  const tipLine = $('#heat-tip', box);
-  $$('.hc.on', box).forEach(c => { const f = () => { if (tipLine) tipLine.textContent = c.getAttribute('aria-label'); }; c.onfocus = f; c.onpointerenter = f; c.onclick = f; });
+  bindTips(box);
 }
+function anaSheet(label){
+  const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="grab"></div><div class="sheet-bar"><button class="btn ghost xls">Excel</button><button class="icon-btn" data-close aria-label="Bağla">${ICON.close}</button></div><div class="body"></div></div></div>`);
+  node._hist = true; pushOverlay(node); return node;
+}
+/* one group or brand: every campaign it was in, by shop and month */
+function openDim(D, dim, key){
+  const name = dimName(dim, key), node = anaSheet(name), body = $('.body', node);
+  const runs = D.runs.filter(x => x[dim] === key), waves = waveList(D, runs), s = byDim({...D, runs}, dim).find(x => x.key === key);
+  const shops = [...s.shops.keys()].sort((x, y) => s.shops.get(y).size - s.shops.get(x).size);
+  const start = w => Math.max(D.waves.get(w).from, D.a);
+  const cell = (st, c) => {
+    const mine = runs.filter(x => x.st === st), n = [...s.shops.get(st)].filter(w => start(w) >= c.a && start(w) <= c.b).length;
+    const days = dayCount(mine, c.a, c.b);
+    return `<td>${n || days ? `<b>${n}</b><small>${days} gün</small>` : '–'}</td>`; };
+  const peak = s.cols.map((c, i) => [i, c.w.size]).sort((x, y) => y[1] - x[1])[0];
+  const other = dim === 'g' ? 'b' : 'g', mix = topOf(runs, x => x[other], 10);
+  const width = Math.min(608, ($('.sheet', node).clientWidth || 380) - 36), t = D.P.tag;
+  body.innerHTML = `<h2 class="det-name">${esc(name)}</h2><p class="sub">${fmtDayNo(D.a, true)} – ${fmtDayNo(D.end, true)}</p>
+    <p class="say"><b>${num(s.n)} dəfə</b> endirimdə olub, ${shops.length} marketdə. Ən çox ${esc(storeName(shops[0]))}: ${s.shops.get(shops[0]).size} dəfə. ${BIG_WAVE} və daha çox məhsulla: ${num(waves.filter(w => w.list.length >= BIG_WAVE).length)} dəfə.${D.cols.length > 1 ? ` Aylar: ${s.cols.map((c, i) => [D.cols[i].short, c.w.size]).filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join(', ')}.` : ''}</p>
+    <div class="kpis hist-kpis"><div class="kpi"><span>Endirimdə olan məhsul</span><b>${num(s.fams.size)}</b><small>izlənən ${num(s.total)}</small></div><div class="kpi"><span>Orta endirim</span><b>${s.avg}%</b><small>ən çox ${Math.max(...runs.map(x => x.pct))}%</small></div></div>
+    <h3 class="ana-h3">Market və ay üzrə</h3><div class="xscroll"><table class="atable mx"><thead><tr><th>Market</th>${D.cols.map(c => `<th>${esc(c.short)}</th>`).join('')}<th>Cəmi</th></tr></thead><tbody>
+      ${shops.map(st => `<tr><td>${shopDot(st)}${esc(storeName(st))}</td>${D.cols.map(c => cell(st, c)).join('')}<td><b>${s.shops.get(st).size}</b></td></tr>`).join('')}</tbody></table></div>
+    <p class="sub">Rəqəm neçə dəfə başladığını, altındakı isə ayda neçə gün endirim olduğunu göstərir.</p>
+    <h3 class="ana-h3">Endirim dövrləri</h3>${gantt('d', D, shopRows(waves), width)}${heatLegend()}
+    <h3 class="ana-h3">${dim === 'g' ? 'Markalar' : 'Qruplar'}</h3><p class="mix">${mix.map(([k, n]) => `<span>${esc(dimName(other, k))} <b>${n}</b></span>`).join('') || '–'}</p>
+    <h3 class="ana-h3">Bütün endirimlər, tarixlə</h3><table class="atable wv"><thead><tr><th>Market və tarix</th><th>Gün</th><th>Məhsul</th><th>Orta</th></tr></thead><tbody>
+      ${waves.map((w, i) => `<tr data-i="${i}"><td>${shopDot(w.st)}<b>${esc(storeName(w.st))}</b><span class="shops">${spanText(w, true)}</span></td><td>${w.days}</td><td>${w.list.length}</td><td>${w.pct}%</td></tr>`).join('')}</tbody></table>
+    <h3 class="ana-h3">Məhsullar</h3>${productTable(productRank(D, runs), 60)}`;
+  bindTips(body);
+  $('.xls', node).onclick = () => exportPromo({...D, runs}, name);
+  body.onclick = e => {
+    const i = e.target.closest('[data-i]');
+    if (i) { const nx = i.nextElementSibling; if (nx && nx.classList.contains('sub-row')) { nx.remove(); return; }
+      i.after(el(`<table><tbody><tr class="sub-row"><td colspan="4">${waves[+i.dataset.i].list.sort((x, y) => y.pct - x.pct).map(x => `<div data-g="${esc(x.fk)}"><span>${esc(x.item)}</span><span>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s> ${x.pct}%</span></div>`).join('')}</td></tr></tbody></table>`).querySelector('tr')); return; }
+    const g = e.target.closest('[data-g]'); if (g) openFam(g.dataset.g);
+  };
+}
+/* one campaign of one shop: what was in it */
+function openWave(D, key){
+  const list = D.runs.filter(x => x.w === key), w = waveSpan(list), st = key.split('|')[0], node = anaSheet('Kampaniya'), body = $('.body', node);
+  const groups = topOf(list, x => x.g, 99);
+  body.innerHTML = `<h2 class="det-name">${shopDot(st)}${esc(storeName(st))}</h2><p class="say"><b>${spanText(w, true)}</b> · ${daysText(w)} · ${list.length} məhsul · orta ${avgPct(list)}%</p>
+    ${groups.map(([g, n]) => `<h3 class="ana-h3">${esc(GROUP.get(g).name)} <small>${n}</small></h3><table class="atable"><tbody>${list.filter(x => x.g === g).sort((x, y) => y.pct - x.pct).map(x => `<tr data-g="${esc(x.fk)}"><td><span class="nm">${esc(x.item)}</span>${x.to !== w.to || x.from !== w.from ? `<span class="shops">${spanText({from: x.from, to: x.to, pre: x.fl & 1, on: x.fl & 2})}</span>` : ''}</td><td>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s></td><td>${x.pct}%</td></tr>`).join('')}</tbody></table>`).join('')}`;
+  $('.xls', node).onclick = () => exportPromo({...D, runs: list}, storeName(st) + ' kampaniya');
+  body.onclick = e => { const g = e.target.closest('[data-g]'); if (g) openFam(g.dataset.g); };
+}
+
+/* ---------- Excel ----------
+   A small .xlsx writer: numbers stay numbers and dates stay dates, so the file sorts, filters and pivots in any language of Excel. */
+const crcTable = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcTable[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+  const head = (sig, n, u, crc) => { const h = new DataView(new ArrayBuffer(sig === 0x04034b50 ? 30 : 46)); let o = 0; const p16 = v => { h.setUint16(o, v, true); o += 2; }, p32 = v => { h.setUint32(o, v, true); o += 4; };
+    p32(sig); if (sig !== 0x04034b50) p16(20); p16(20); p16(0x0800); p16(0); p16(0); p16(0x5C21); p32(crc); p32(u.length); p32(u.length); p16(n.length); p16(0); if (sig !== 0x04034b50) { p16(0); p16(0); p16(0); p32(0); p32(at); } return new Uint8Array(h.buffer); };
+  for (const [name, text] of files) { const n = enc.encode(name), u = enc.encode(text), crc = crc32(u); dir.push(head(0x02014b50, n, u, crc), n); const l = head(0x04034b50, n, u, crc); parts.push(l, n, u); at += l.length + n.length + u.length; }
+  const size = dir.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true);
+  return new Blob([...parts, ...dir, new Uint8Array(e.buffer)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* sheets: [{name, cols: [[title, width, kind]], rows}], kind: t text, n whole number, m money, p percent, d day number */
+function makeXlsx(sheets){
+  const x = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+  const ST = {t: 0, n: 5, m: 3, p: 4, d: 2}, H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/', M = `xmlns="${NS}spreadsheetml/2006/main"`;
+  const cell = (v, k, r, c) => v == null || v === '' ? '' : k === 't' ? `<c r="${col(c)}${r}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>` : `<c r="${col(c)}${r}" s="${ST[k]}"><v>${k === 'd' ? v + 25569 : v}</v></c>`;
+  const sheet = s => `${H}<worksheet ${M}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${s.cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${s.cols.map((c, i) => `<c r="${col(i)}1" s="1" t="inlineStr"><is><t>${x(c[0])}</t></is></c>`).join('')}</row>${s.rows.map((r, i) => `<row r="${i + 2}">${r.map((v, c) => cell(v, s.cols[c][2], i + 2, c)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${col(s.cols.length - 1)}${s.rows.length + 1}"/></worksheet>`;
+  const styles = `${H}<styleSheet ${M}><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFB0173B"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">${[[0, 0, 0], [0, 1, 2], [164, 0, 0], [4, 0, 0], [9, 0, 0], [1, 0, 0]].map(([n, f, b]) => `<xf numFmtId="${n}" fontId="${f}" fillId="${b}" borderId="0" xfId="0"${n ? ' applyNumberFormat="1"' : ''}${f ? ' applyFont="1" applyFill="1"' : ''}/>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return zipStore([['[Content_Types].xml', `${H}<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `${H}<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${H}<workbook ${M} xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${H}<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', styles], ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(s)])]);
+}
+function promoSheets(D){
+  const cols = D.cols, pct = v => v / 100, state = x => [x.fl & 1 ? 'əvvəldən başlayıb' : '', x.fl & 2 ? 'davam edir' : 'bitib'].filter(Boolean).join(', ');
+  const D2 = {...D, waves: spansOf(D.runs, D.P)}, dims = byDim(D2, 'g'), long = [];
+  for (const s of dims) for (const [st, ws] of s.shops) for (const c of cols) {
+    const n = [...ws].filter(w => { const d = Math.max(D2.waves.get(w).from, D.a); return d >= c.a && d <= c.b; }).length;
+    const mine = s.runs.filter(x => x.st === st && x.from <= c.b && x.to >= c.a); if (!mine.length) continue;
+    long.push([GROUP.get(s.key).top, GROUP.get(s.key).name, storeName(st), c.long, n, dayCount(mine, c.a, c.b), new Set(mine.map(x => x.fk)).size, pct(avgPct(mine))]);
+  }
+  return [
+    {name: 'Qruplar', cols: [['Kateqoriya', 18, 't'], ['Qrup', 28, 't'], ['Cəmi dəfə', 11, 'n'], ...cols.map(c => [c.long, 10, 'n']), ['Endirimdə olan məhsul', 22, 'n'], ['İzlənən məhsul', 15, 'n'], ['Orta endirim', 13, 'p']],
+      rows: dims.map(s => [GROUP.get(s.key).top, GROUP.get(s.key).name, s.n, ...s.cols.map(c => c.w.size), s.fams.size, s.total, pct(s.avg)])},
+    {name: 'Qrup-market-ay', cols: [['Kateqoriya', 18, 't'], ['Qrup', 28, 't'], ['Market', 14, 't'], ['Ay', 12, 't'], ['Dəfə', 8, 'n'], ['Endirimli gün', 13, 'n'], ['Məhsul', 9, 'n'], ['Orta endirim', 13, 'p']], rows: long},
+    {name: 'Kampaniyalar', cols: [['Market', 14, 't'], ['Başlama', 12, 'd'], ['Bitmə', 12, 'd'], ['Gün', 7, 'n'], ['Vəziyyət', 24, 't'], ['Məhsul', 9, 'n'], ['Orta endirim', 13, 'p'], ['Ən çox', 9, 'p'], ['Qruplar', 60, 't'], ['Markalar', 50, 't']],
+      rows: waveList(D, D.runs).map(w => [storeName(w.st), w.from, w.to, w.days, state({fl: (w.pre ? 1 : 0) | (w.on ? 2 : 0)}), w.list.length, pct(w.pct), pct(w.max), topOf(w.list, x => x.g, 6).map(([g, n]) => GROUP.get(g).name + ' ' + n).join(', '), topOf(w.list, x => x.b, 6).map(([b, n]) => b + ' ' + n).join(', ')])},
+    {name: 'Endirimlər', cols: [['Market', 14, 't'], ['Kateqoriya', 18, 't'], ['Qrup', 28, 't'], ['Marka', 16, 't'], ['Bizim/Rəqib', 12, 't'], ['Məhsul', 52, 't'], ['Başlama', 12, 'd'], ['Bitmə', 12, 'd'], ['Gün', 7, 'n'], ['Adi qiymət', 11, 'm'], ['Endirimli qiymət', 16, 'm'], ['Endirim', 9, 'p'], ['Vəziyyət', 24, 't']],
+      rows: D.runs.slice().sort((x, y) => x.from - y.from || (x.st < y.st ? -1 : 1)).map(x => [storeName(x.st), GROUP.get(x.g).top, GROUP.get(x.g).name, x.b, x.own ? 'Bizim' : 'Rəqib', x.item, x.from, x.to, x.to - x.from + 1, x.r, x.s, Math.round((1 - x.s / x.r) * 1000) / 1000, state(x)])}];
+}
+async function exportPromo(D, label){
+  if (!D.runs.length) { toast('Bu seçimdə endirim yoxdur'); return; }
+  const blob = makeXlsx(promoSheets(D)), name = `Promo_${itemSlug(label || 'analiz')}_${isoDay(D.a)}_${isoDay(D.end)}.xlsx`;
+  try { /* the installed iPhone app cannot save a file by itself: it opens the share sheet */
+    const file = new File([blob], name, {type: blob.type});
+    if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60e3);
+  toast('Excel faylı yükləndi: ' + name);
+}
+
 /* one product's prices in every shop over time, and its sale runs */
 async function openHistory(p, key){
   if (!can.analiz()) return;
@@ -2747,13 +3275,14 @@ async function openHistory(p, key){
     const a = pick === 'all' ? start : Math.max(start, dayNo(+pick, 1, 1));
     const b = pick === 'all' ? t : Math.min(t, dayNo(+pick, 12, 31));
     const months = monthsBetween(a, b);
-    await loadHist(months);
+    await Promise.all([loadHist(months), loadPromo(a, b)]);
     if (!node.isConnected) return;
     const {items, last} = timelines(months, null);
     const end = Math.min(b, last != null ? last : b);
     const F = families(), fk = p ? (F.ofGk.get(p.id) || p.id) : key;
     const mine = [...items.values()].filter(it => famOf(F, it)[0] === fk);
     const name = p ? p.name : (F.info.get(fk) || {}).name || (mine[0] && mine[0].name) || '';
+    const tg = promoPack().tag.get(fk);
     const bk = buckets(a, end);
     const series = mine.map(it => {
       const vals = bk.map(u => { let v = null; for (const [d, r, s] of it.pts) { if (d > u.b) break; v = r == null ? null : (s != null && s < r ? s : r); } return v; });
@@ -2763,7 +3292,7 @@ async function openHistory(p, key){
     for (const s of series) if (series.filter(x => x.id === s.id).length > 1 && s.item) s.name += ' · ' + s.item;
     const runs = mine.flatMap(it => itemStory(it, a, end).promos.map(x => ({...x, st: it.st}))).sort((x, y) => y.from - x.from);
     /* the year in a few numbers: how often, how long, how deep, where */
-    const days = runs.reduce((n, x) => n + x.to - x.from + 1, 0);
+    const days = dayCount(runs, a, end);
     const avg = runs.length ? Math.round(runs.reduce((n, x) => n + x.pct, 0) / runs.length) : 0;
     const max = runs.reduce((m, x) => Math.max(m, x.pct), 0);
     const per = new Map(); for (const x of runs) per.set(x.st, (per.get(x.st) || 0) + 1);
@@ -2771,6 +3300,7 @@ async function openHistory(p, key){
     const width = Math.min(680, sheet.clientWidth - 32 || 340);
     sheet.innerHTML = bar + `
       <h2 class="det-name">${esc(name)}</h2>
+      ${tg ? (S.role === 'owner' ? `<label class="grp-pick">Qrup <select id="h-grp">${GROUPS.map(g => `<option value="${g[0]}" ${tg.g === g[0] ? 'selected' : ''}>${esc((g[1] && g[1] !== g[2] ? g[1] + ': ' : '') + g[2])}</option>`).join('')}</select></label>` : `<p class="sub">${esc(GROUP.get(tg.g).name)}${tg.b ? ' · ' + esc(tg.b) : ''}</p>`) : ''}
       <div class="frow hist-years">${years.map(y => `<button class="fchip" data-year="${y}" aria-pressed="${pick === String(y)}">${y}</button>`).join('')}
         ${years.length > 1 ? `<button class="fchip" data-year="all" aria-pressed="${pick === 'all'}">Hamısı</button>` : ''}</div>
       <p class="sub">${fmtDayNo(a, true)} – ${fmtDayNo(end, true)}${a === start ? ` (robot qiymətləri ${fmtDayNo(start, true)} tarixindən yazır)` : ''}</p>
@@ -2783,12 +3313,17 @@ async function openHistory(p, key){
       ${shops.length ? `<p class="hist-shops">${shops.map(([st, n]) => `<span>${shopDot(st)}${esc(storeName(st))}: ${n} dəfə</span>`).join('')}</p>` : ''}
       <h3 class="ana-h3">Endirimlər</h3>
       ${runs.length ? `<table class="atable"><thead><tr><th>Mağaza</th><th>Tarix</th><th>Qiymət</th><th>Endirim</th></tr></thead><tbody>
-        ${runs.map(x => `<tr><td>${shopDot(x.st)}${esc(storeName(x.st))}</td><td>${fmtDayNo(x.from)}${x.to !== x.from ? ' – ' + fmtDayNo(x.to) : ''}<small class="hist-days">${x.to - x.from + 1} gün</small></td><td>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s></td><td>${x.pct}%</td></tr>`).join('')}</tbody></table>`
+        ${runs.map(x => `<tr><td>${shopDot(x.st)}${esc(storeName(x.st))}</td><td>${fmtDayNo(x.from)}${x.flags & 2 ? ' – davam edir' : x.to !== x.from ? ' – ' + fmtDayNo(x.to) : ''}<small class="hist-days">${x.to - x.from + 1} gün</small></td><td>${fmtPrice(x.s)} <s>${fmtPrice(x.r)}</s></td><td>${x.pct}%</td></tr>`).join('')}</tbody></table>`
         : '<p class="sub">Bu dövrdə endirim olmayıb.</p>'}
       <h3 class="ana-h3">Qiymət qrafiki</h3>
       <p class="sub">Ödənilən qiymət hər mağazada (endirim olanda endirimli qiymət)</p>
       ${series.length ? lineChart('h-' + Date.now(), bk, series, {width, label: 'Qiymət tarixçəsi', fmt: v => fmtPrice(v), tip: v => fmtPrice(v) + ' ₼'}) : '<p class="sub">Bu məhsulun tarixçəsi hələ yoxdur.</p>'}`;
     bindCharts(sheet);
+    const gs = $('#h-grp', sheet);
+    if (gs) gs.onchange = () => {   // every shop's name of this product goes to the chosen group
+      const grp = {...(S.settings.grp || {})}; for (const [k, f] of F.of) if (f === fk) grp[itemNameKey(F.items.get(k).name)] = gs.value;
+      saveSettings({grp, grpAt: Date.now()}); anaKey = ''; toast('Qrup dəyişdirildi: ' + GROUP.get(gs.value).name); renderAnaliz(true);
+    };
   };
   sheet.addEventListener('click', e => {
     const c = e.target.closest('[data-year]'); if (!c || c.dataset.year === pick) return;
