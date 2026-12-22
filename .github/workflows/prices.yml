@@ -3,7 +3,12 @@ name: Qiymətləri topla
 # into data/. The commit also keeps the repository active, so GitHub keeps the schedule on.
 on:
   schedule:
-    - cron: '17 3 * * *'   # 07:17 Bakı vaxtı
+    # GitHub often starts a scheduled job hours late and sometimes skips it, so there are several starts.
+    # The first one reads every shop, the others only the shops still missing that day.
+    - cron: '17 3 * * *'    # 07:17 Bakı vaxtı
+    - cron: '43 5 * * *'    # 09:43
+    - cron: '11 9 * * *'    # 13:11
+    - cron: '37 13 * * *'   # 17:37
   workflow_dispatch:
     inputs:
       only:
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +33,9 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
         run: |
-          if [ -n "$ONLY" ]; then node robot.mjs --only "$ONLY"; else node robot.mjs; fi
+          if [ -n "$ONLY" ]; then node robot.mjs --only "$ONLY";
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then node robot.mjs --missing;
+          else node robot.mjs; fi
       - name: Yadda saxla
         run: |
           git config user.name "qiymet-robotu"
