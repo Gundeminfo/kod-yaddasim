@@ -178,3 +178,7 @@ export function woltStore(venues){
     return list;
   };
 }
+
+/* goods that shops file under sweets although they are not: baking powder, food colour, sugar, crisps, pasta... */
+const NOT_SWEET_NAME = /^la cusina (soda|vanil|kakao)|qida boyası|şəkər tozu|çay dəstgah|^lays |düyü çipsi|makaron|əriştə|stəkanı|\bsabun\b|vafelnıy plombir/;
+export const isSweetName = name => !NOT_SWEET_NAME.test(String(name || '').toLocaleLowerCase('az'));
