@@ -1,0 +1,75 @@
+name: Store pictures
+on:
+  push:
+    branches: [store-shots]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q playwright pillow
+          sudo apt-get install -y -q fonts-noto-color-emoji >/dev/null
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+          cat > gh_raw.py <<'PYRAW'
+          from playwright.sync_api import sync_playwright
+          INIT="window.__mbNative={platform:'ios',version:'1.0',post(){},ask(){return Promise.resolve({available:true,on:true,kind:'Face ID'})}};"
+          NM={'Araz':'Market A','Bazarstore':'Market B','OBA':'Market C','Tamstore':'Market D','Bravo':'Market E','Neptun':'Market F','SPAR':'Market G','Birmarket':'Market H','Wolt Market':'Market I'}
+          SEED=r"""async()=>{
+           const St=__ky.Store, pack=(a,b,t)=>{const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);
+            x.fillStyle=a;x.beginPath();x.roundRect(56,70,248,220,18);x.fill();x.fillStyle=b;x.beginPath();x.roundRect(56,70,248,64,[18,18,0,0]);x.fill();x.fillStyle='#fff';x.font='800 38px Archivo,sans-serif';x.textAlign='center';x.fillText(t,180,205);x.globalAlpha=.55;x.fillRect(110,232,140,10);x.globalAlpha=1;return c.toDataURL('image/jpeg',.9)};
+           const L=[['Südlü şokolad 90 q','sokoladlar','4100127',2.45,'#5B2A1C','#D8A15B','SÜDLÜ'],['Tünd şokolad 72% 90 q','sokoladlar','4100128',2.79,'#2B1A17','#B0173B','72%'],['Fındıqlı şokolad 100 q','sokoladlar','4100131',3.2,'#7A4A23','#F0C25A','FINDIQ'],['Ağ şokolad 90 q','sokoladlar','4100133',2.6,'#D9B98A','#8A5A2B','AĞ'],['Karamelli bar 45 q','sokoladlar','4100140',0.95,'#B4631B','#4B2A18','BAR'],['Kokoslu bar 50 q','sokoladlar','4100142',1.1,'#1E5A8C','#9CD3EA','KOKOS'],
+           ['Dolğulu vafli 200 q','sirniyyat','4200310',1.85,'#B0173B','#FFD54A','VAFLİ'],['Kakaolu vafli 160 q','sirniyyat','4200311',1.6,'#6B3A22','#E6B980','VAFLİ'],['Südlü peçenye 180 q','sirniyyat','4200320',1.35,'#E0A63B','#7A4A23','SÜDLÜ'],['Yulaflı peçenye 250 q','sirniyyat','4200322',2.15,'#8A6B3D','#E9D7A8','YULAF'],['Meyvəli marmelad 300 q','sirniyyat','4200330',2.9,'#C0392B','#F6A15B','MEYVƏ'],['Limonlu keks 220 q','sirniyyat','4200341',2.3,'#D6B21F','#5B8C3A','KEKS']];
+           const now=Date.now(); let i=0; for(const [name,catId,code,price,a,b,t] of L) St.put('products','x'+(++i),{name,catId,code,price,unit:'ed',photo:pack(a,b,t),createdAt:now-i*1e6,updatedAt:now-i*1e6});
+           const more={'ceki-sirniyyat':['Çəki konfeti','4300'],'toyuq':['Toyuq filesi','4400'],'pendirler':['Ağ pendir','4500'],'yaglar':['Günəbaxan yağı','4600'],'kolbasa':['Sosiska','4700'],'bakriyyat':['Düyü','4800'],'meyve-terevez':['Alma','4900'],'cekili-et':['Mal əti','5000']};
+           for(const [c,[n,k]] of Object.entries(more)) for(let j=1;j<=3+(k*7%5);j++) St.put('products',c+j,{name:n+' '+j,catId:c,code:k+'0'+j,price:3+j,unit:'kq',photo:pack('#8C8C8C','#C9C9C9',''),createdAt:1,updatedAt:1});
+           try{St.remove('products','sanay-racki-karamel')}catch(e){}; for(const p of __ky.S.products) if(!/^x|\d$/.test(p.id)) St.remove('products',p.id);
+          }"""
+          with sync_playwright() as p:
+              b=p.chromium.launch(channel='chrome',args=['--no-sandbox']); cx=b.new_context(viewport={'width':440,'height':900},device_scale_factor=3,timezone_id='Asia/Baku',has_touch=True,is_mobile=True); cx.add_init_script(INIT); pg=cx.new_page()
+              src=open('index.html',encoding='utf8').read()
+              for k,v in NM.items():
+                  n=src.count(f"name: '{k}'"); print(k,n); src=src.replace(f"name: '{k}'",f"name: '{v}'")
+              for k in ('Bravo','Neptun','SPAR','Birmarket','Wolt Market'): print(k,src.count(k)); src=src.replace(k,NM[k])
+              for i,k in enumerate(('Nestle','Sladonej','Sladok','Eti','Yashkino','Akulchev','Torku','Şölen','Kupiec','Feiny','La Monde')): src=src.replace("'"+k+"'","'Marka "+'ABCDEFGHIJK'[i]+"'")
+              pg.route('**/s.html*',lambda r: r.fulfill(body=src,content_type='text/html'))
+              src=src.replace("owner:'Maqsud'","owner:''")
+              def dat(r):
+                  q=r.fetch(); t=q.text()
+                  for k,v in NM.items(): t=t.replace('"'+k+'"','"'+v+'"')
+                  r.fulfill(response=q,body=t)
+              pg.route('**/data/**',dat)
+              pg.goto('http://127.0.0.1:8123/s.html?demo=1&role=owner',wait_until='domcontentloaded'); pg.wait_for_timeout(3000); pg.evaluate('document.fonts.load("800 38px Archivo").then(()=>document.fonts.ready).then(()=>1)'); pg.evaluate(SEED); pg.wait_for_timeout(1200)
+              pg.add_style_tag(content='.demo,.demo-note,.note.demo{display:none!important} ::-webkit-scrollbar{display:none}')
+              pg.evaluate("[...document.querySelectorAll('p,div')].filter(x=>x.children.length===0&&/Demo rejimi/.test(x.textContent)).forEach(x=>x.style.display='none')")
+              pg.screenshot(path='r-home.png'); pg.get_by_text('Şokoladlar',exact=True).first.click(); pg.wait_for_timeout(900); print(pg.evaluate('location.hash')); pg.screenshot(path='r-cat.png')
+              pg.evaluate("location.hash='#analiz'"); pg.wait_for_selector('.gc'); pg.wait_for_timeout(700); pg.screenshot(path='r-an0.png')
+              pg.evaluate("window.scrollTo(0,document.querySelector('.brief').offsetTop-14)"); pg.wait_for_timeout(250); pg.screenshot(path='r-an1.png')
+              pg.evaluate("window.scrollTo(0,document.querySelector('.gc[data-key=\"vafli-dolgu\"]').offsetTop-14)"); pg.wait_for_timeout(250); pg.screenshot(path='r-an2.png')
+              pg.click('.gc[data-key="vafli-dolgu"]'); pg.wait_for_timeout(700); pg.screenshot(path='r-gr0.png'); pg.evaluate("[...document.querySelectorAll('.sheet h3')].find(x=>x.textContent==='Endirim dövrləri').scrollIntoView()"); pg.evaluate("document.querySelector('.overlay .sheet').scrollTop-=70"); pg.wait_for_timeout(300); pg.screenshot(path='r-gr1.png')
+              print([x.get_attribute('data-tab')+':'+x.inner_text() for x in pg.locator('[data-tab]').all()])
+              print(sorted(set(__import__('re').findall('|'.join(NM)+'|Nestle',pg.inner_text('body'))))); b.close()
+          PYRAW
+          cat > gh_comp.py <<'PYCOMP'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          S=[('r-gr0.png','Hansı qrup, neçə dəfə<br>endirimə düşüb'),('r-gr1.png','Endirimin başlama və<br>bitmə tarixləri'),('r-an1.png','Bazarın qısa nəticəsi<br>hər gün hazırdır'),('r-cat.png','Kod, şəkil və qiymət<br>bir yerdə'),('r-home.png','Bütün məhsullar<br>komandanın cibində')]
+          H='''<!DOCTYPE html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block" rel=stylesheet><style>*{margin:0;box-sizing:border-box}body{width:402px;height:874px;background:#B0173B;overflow:hidden;font-family:Archivo,system-ui,sans-serif;position:relative}
+          h1{position:absolute;left:26px;right:20px;top:44px;color:#FFF7F0;font-size:28.4px;line-height:1.16;font-weight:800;letter-spacing:-.3px;font-stretch:112%%;white-space:nowrap}
+          i{position:absolute;left:26px;top:128px;width:72px;height:8px;border-radius:4px;background:#FFD54A}
+          div{position:absolute;left:22px;top:164px;width:358px;height:760px;border-radius:34px 34px 0 0;overflow:hidden;background:#FBF7F5}img{width:358px;display:block}</style><h1>%s</h1><i></i><div><img src="%s"></div>'''
+          with sync_playwright() as p:
+              b=p.chromium.launch(channel='chrome',args=['--no-sandbox','--allow-file-access-from-files']); pg=b.new_page(viewport={'width':402,'height':874},device_scale_factor=3)
+              for n,(f,t) in enumerate(S,1):
+                  open('c.html','w').write(H%(t,f)); pg.goto('http://127.0.0.1:8123/c.html'); pg.evaluate('document.fonts.ready.then(()=>1)'); pg.wait_for_timeout(700); pg.screenshot(path='t.png'); Image.open('t.png').convert('RGB').save(f's{n}.png'); print(f,Image.open(f's{n}.png').size)
+              b.close()
+          PYCOMP
+          python3 gh_raw.py
+          python3 gh_comp.py
+          mkdir -p store && cp s1.png s2.png s3.png s4.png s5.png store/
+          git config user.name store && git config user.email store@users.noreply.github.com
+          git add store && git commit -q -m "Store pictures" && git push -q
