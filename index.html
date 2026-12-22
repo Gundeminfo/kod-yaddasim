@@ -1318,9 +1318,7 @@ function renderGate(){
   if (S.gate === 'denied') {
     app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1>
       <p class="note">«${esc(S.user && S.user.email)}» hesabının bu bazaya icazəsi yoxdur. Proqramın sahibindən sizi siyahıya əlavə etməsini xahiş edin.</p>
-      <button class="btn wide" id="g-out">Başqa hesabla daxil ol</button>
-      <button class="linkish danger" id="g-del">Hesabımı sil</button></section>`;
-    $('#g-del').onclick = deleteAccount;
+      <button class="btn wide" id="g-out">Başqa hesabla daxil ol</button></section>`;
     $('#g-out').onclick = () => FBX.authM.signOut(FBX.auth); return;
   }
   app.innerHTML = `<section class="gate"><h1 class="title">${title}</h1><p class="note">${esc(S.gateMsg)}</p>
@@ -1998,37 +1996,18 @@ function accountBlock(){
   return S.user
     ? `<div class="acct"><span>${esc(S.user.email || '')}<br><small>${esc(ROLE_LABEL[S.role] || '')}</small></span><button class="btn ghost" id="s-out" style="height:40px">Çıxış</button></div>
       ${NATIVE ? '<label class="mem-ana lock-row" id="s-lockrow" hidden><input type="checkbox" id="s-lock"><span>Proqramı Face ID ilə kilidlə</span></label>' : ''}
-      <p class="acct-links"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a>${S.role === 'owner' ? '' : '<button class="linkish danger" id="s-del">Hesabımı sil</button>'}</p>`
+      <p class="acct-links"><a href="mexfilik.html" target="_blank" rel="noopener">Məxfilik siyasəti</a>${S.role === 'owner' ? '' : '<a href="mexfilik.html#silinme" target="_blank" rel="noopener">Hesabın silinməsi</a>'}</p>`
     : `<p class="store-state">Demo rejimi (${esc(ROLE_LABEL[S.role] || '')})</p>`;
 }
 function bindAccount(sheet){
   const out = $('#s-out', sheet);
   if (out) out.onclick = async () => { if (await askConfirm('Hesabdan çıxılsın?', 'Çıxış')) { closeTop(); FBX.authM.signOut(FBX.auth); } };
-  const del = $('#s-del', sheet); if (del) del.onclick = deleteAccount;
   const row = $('#s-lockrow', sheet), box = $('#s-lock', sheet);
   if (row && NATIVE) NATIVE.ask({action: 'lockGet'}).then(r => {
     if (!r || !r.available) return;
     row.hidden = false; box.checked = !!r.on; $('span', row).textContent = `Proqramı ${r.kind} ilə kilidlə`;
     box.onchange = async () => { const a = await NATIVE.ask({action: 'lockSet', on: box.checked}); box.checked = !!(a && a.on); };
   });
-}
-/* removes the person's sign-in and their place on the owner's list; Firebase allows it only shortly after signing in */
-async function deleteAccount(){
-  const u = FBX && FBX.auth.currentUser; if (!u || S.role === 'owner') return;
-  if (!await askConfirm('Hesabınız və girişiniz həmişəlik silinsin? Əlavə etdiyiniz məhsullar bazada qalır, e-poçtunuz isə onlardan silinir.', 'Hesabı sil', true)) return;
-  if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 4 * 60e3) {
-    while (stack.length) closeTop();
-    await FBX.authM.signOut(FBX.auth); S.gateMsg = 'Hesabı silmək üçün yenidən daxil olun və dərhal «Hesabımı sil» düyməsini basın.'; renderShell(); return;
-  }
-  const email = myEmail(), gone = 'silinmiş istifadəçi';
-  /* the person's e-mail comes off the products they added or changed */
-  const mine = S.products.filter(p => p.createdBy === email || p.updatedBy === email).map(p => [p.id, {...(p.createdBy === email ? {createdBy: gone} : {}), ...(p.updatedBy === email ? {updatedBy: gone} : {})}]);
-  try { for (let i = 0; i < mine.length; i += 200) await Store.patchMany('products', mine.slice(i, i + 200)); }
-  catch (e) { if (S.role === 'editor') { toast('Hesab silinmədi. İnterneti yoxlayıb yenidən cəhd edin.'); return; } }
-  stopMember();
-  try { await Store.remove('members', email); } catch (e) {}   // the owner's rules may keep the list to the owner alone
-  try { await FBX.authM.deleteUser(u); while (stack.length) closeTop(); S.gateMsg = 'Hesabınız silindi.'; renderShell(); }
-  catch (e) { S.gateMsg = 'Hesab silinmədi. Çıxıb yenidən daxil olun və bir də cəhd edin.'; await FBX.authM.signOut(FBX.auth); }
 }
 function openMemberSettings(){
   const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Ayarlar"></div></div>`);
@@ -2267,7 +2246,7 @@ async function resetPassword(email){
   if (!/^\S+@\S+\.\S+$/.test(email)) { S.gateMsg = 'Əvvəlcə e-poçtunuzu yazın, sonra «Şifrəni unutdum» basın.'; renderShell(); return; }
   try { await FBX.authM.sendPasswordResetEmail(FBX.auth, email); }
   catch (e) { const c = String(e && e.code || ''); if (!/user-not-found|invalid-email/.test(c)) { S.gateMsg = emailAuthMsg(e); renderShell(); return; } }
-  S.gateMsg = 'Bu e-poçtla hesab varsa, şifrə qoymaq üçün link göndərildi. Spam qovluğuna da baxın.'; renderShell();
+  S.gateMsg = 'Bu e-poçtla hesab varsa, şifrə qoymaq üçün link göndərildi. Gəlməsə, Spam qovluğuna baxın və ya şifrəni sizə girişi verən şəxsdən soruşun.'; renderShell();
 }
 async function signIn(){
   const {authM, auth} = FBX;
