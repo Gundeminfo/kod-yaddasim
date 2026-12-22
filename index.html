@@ -2211,7 +2211,8 @@ function liveItem(p, st){
     const id = p.srcId != null && (!p.src || p.src === 'araz') ? String(p.srcId) : p.id.startsWith('araz-') ? p.id.slice(5) : null;
     if (id) return L.byId.get(id) || null;
   }
-  if (st === 'bazar' && p.id.startsWith('bz-')) return L.byId.get(p.id.slice(3)) || null;
+  /* Bazarstore is read from Wolt now, so its own product numbers no longer lead to a listing: go on to the code and the name */
+  if (st === 'bazar' && p.id.startsWith('bz-')) { const r = L.byId.get(p.id.slice(3)) || L.bySlug.get(itemSlug(p.name)) || famFind(L, p.name); if (r) return r; }
   const cs = p.codes || {};
   if (cs[st] && L.byCode.get(String(cs[st]))) return L.byCode.get(String(cs[st]));
   if (p.id.startsWith(st + '-')) { const k = p.id.slice(st.length + 1), r = L.byId.get(k) || L.bySlug.get(k); if (r) return r; }
@@ -2596,7 +2597,8 @@ function renderAnalizFilters(){
 function robotLine(){
   const d = LIVE.data; if (!d) return 'Robotun məlumatı hələ yoxdur.';
   const when = new Date(d.at);
-  const st = Object.entries(d.stores || {}).map(([id, s]) => `${storeName(id)} ${s.ok === false ? '✗' : '✓'}`).join(' · ');
+  /* ✓ read today, ✗ not read, ⚠ read but its prices have not moved for weeks */
+  const st = Object.entries(d.stores || {}).map(([id, s]) => `${storeName(id)} ${s.ok === false ? '✗' : s.stale ? '⚠ köhnə' : '✓'}${s.ok !== false && s.n ? ' ' + s.n + (s.total ? '/' + s.total : '') : ''}`).join(' · ');
   return `Son yoxlama: ${fmtDay(when)} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')} · ${st}`;
 }
 async function renderAnaliz(force){

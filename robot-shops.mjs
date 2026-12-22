@@ -46,7 +46,8 @@ async function collect_araz({log}){
     }
   }
   log('cəmi', all.size, 'sayt deyir', total);
-  return [...all.values()];
+  const list = [...all.values()]; list.total = total;
+  return list;
 }
 
 /* ===== Bazarstore ===== */
@@ -190,7 +191,8 @@ function mqStore(m, shop){
 /* ===== Shops whose prices are read from their Wolt branch (no price catalogue of their own) ===== */
 export const STORES = [
   {id: 'araz', name: 'Araz', order: 1, collect: collect_araz},
-  {id: 'bazar', name: 'Bazarstore', order: 2, via: 'marketqiymeti.az', collect: mqStore('bazarstore', 'Bazarstore')},
+  /* bazarstore.az turns the robot away (403) and marketqiymeti.az does not carry it, so it is read from its Wolt branches */
+  {id: 'bazar', name: 'Bazarstore', order: 4, via: 'Wolt', collect: woltStore(['bazarstore-yasamal', 'bazarstore-xetai', 'bazarstore-nesimi-bazari', 'bazarstore-koroglu', 'bazarstore-xalqlar', 'bazarstore-bayil', 'bazarstore-khirdalan'])},
   {id: 'oba', name: 'OBA', order: 3, collect: collect_oba},
   {id: 'tam', name: 'Tamstore', order: 4, via: 'Wolt', collect: woltStore(['tamstore-20-yanvar', 'tamstore-yeni-yasamal', 'tamstore-tarqovaya', 'tamstore-bayil'])},
   {id: 'bravo', name: 'Bravo', order: 5, via: 'Wolt', collect: woltStore(['bravo-supermarket-genclik', 'bravo-tahir-97', 'bravo-supermarket-samad-vurgun', 'bravo-supermarket-4-mkr'])},
