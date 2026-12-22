@@ -71,7 +71,9 @@ async function main(){
   const latest = {v: 1, at: new Date().toISOString(), stores: {...(prev.stores || {})}, items: {...(prev.items || {})}};
   const oldStatus = await readJson(join(DATA, 'status.json'), {});
   let stores = await loadStores();
-  if (MISSING) stores = stores.filter(st => { const m = latest.stores[st.id]; return !(m && m.ok && dayOfIso(m.at) === bakuDay); });
+  /* a visit in the night does not count: the shops change their prices in the morning */
+  const bakuHour = iso => new Date(Date.parse(iso) + 4 * 36e5).getUTCHours();
+  if (MISSING) stores = stores.filter(st => { const m = latest.stores[st.id]; return !(m && m.ok && dayOfIso(m.at) === bakuDay && bakuHour(m.at) >= 6); });
   if (!stores.length) { console.log('bu gün bütün mağazalar oxunub'); return; }
   const months = (await readJson(join(DATA, 'hist', 'index.json'), {months: [], first: bakuDay}));
   const wolt = new Set(Object.entries(latest.stores).filter(([, m]) => m.via === 'Wolt').map(([id]) => id));
