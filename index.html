@@ -331,6 +331,16 @@ textarea.inp{height:110px;padding:10px 14px;resize:vertical;font-size:13px}
 .fchip[aria-pressed="true"] b{color:inherit;opacity:.75}
 .frow.sub .fchip{height:34px;font-size:13px;border-radius:17px}
 .fchip.sale{border-color:color-mix(in srgb,var(--sale) 45%,var(--line));color:var(--sale)}
+.card .code.none{white-space:normal;overflow-wrap:anywhere}
+.fchip.new{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+.fchip.new[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fchip.new[aria-pressed="true"] b{color:inherit}
+.newb{position:absolute;top:6px;right:6px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:750;line-height:1.3}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}
+.news-b{display:flex;flex-direction:column;gap:2px;min-height:58px;padding:10px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left}
+.news-b b{font-size:15px}
+.news-b span{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.dup-keep.shop{background:var(--ink);color:var(--paper)}
 .fchip.sale[aria-pressed="true"]{background:var(--sale);border-color:var(--sale);color:#fff}
 .more{margin-top:14px}
 
@@ -762,6 +772,7 @@ const S = {
   ai: 'loading',   // loading | ready | error
   role: null,      // owner | editor | viewer
   analiz: false,   // a member the owner allowed to see Analiz
+  extra: [], twins: [], newOnly: false, wantNew: false,   // goods of the shops that are not in the base
   members: [],
 };
 const can = {
@@ -1245,17 +1256,18 @@ const nameKey = new Map();
 const normName = p => { const k = nameKey.get(p.id); if (k && k[0] === p.name) return k[1]; const n = norm(p.name); nameKey.set(p.id, [p.name, n]); return n; };
 const pathOf = p => Array.isArray(p.path) ? p.path : [];
 const inPath = (p, sel) => sel.every((s, i) => pathOf(p)[i] === s);
-function searchProducts(q, catId, sel = [], saleOnly = false, shop = null){
+function searchProducts(q, catId, sel = [], saleOnly = false, shop = null, newOnly = false){
   const nq = norm(q), dq = digits(q), words = nq.split(' ').filter(Boolean);
-  return S.products.filter(p => {
+  return allProducts().filter(p => {
     if (catId && p.catId !== catId) return false;
+    if (newOnly && !isNew(p)) return false;
     if (sel.length && !inPath(p, sel)) return false;
     if (saleOnly && !onSale(p)) return false;
     if (shop && !pricesOf(p)[shop]) return false;
     if (!q.trim()) return true;
     if (words.length && words.every(w => normName(p).includes(w))) return true;
     return dq.length >= 2 && (digits(p.code).includes(dq) || Object.values(codesOf(p)).some(c => digits(c).includes(dq)));
-  }).sort((a, b) => collator.compare(a.name || '', b.name || ''));
+  }).sort((a, b) => (newOnly ? b.first - a.first : 0) || collator.compare(a.name || '', b.name || ''));
 }
 
 /* ================= views ================= */
@@ -1268,7 +1280,7 @@ function route(){
   if (prev.name === 'home' && next.name !== 'home') { S.homeScroll = window.scrollY; S.cameFromHome = true; }
   if (next.name === 'home') S.cameFromHome = false;
   const changed = prev.name !== next.name || prev.id !== next.id;
-  S.route = next; if (changed) { S.q = ''; S.sel = []; S.saleOnly = false; S.shop = null; S.limit = PAGE; }
+  S.route = next; if (changed) { S.q = ''; S.sel = []; S.saleOnly = false; S.newOnly = S.wantNew; S.wantNew = false; S.shop = null; S.limit = PAGE; }
   renderShell();
   if (changed) window.scrollTo(0, next.name === 'home' ? S.homeScroll : 0);
 }
@@ -1379,7 +1391,7 @@ function codeLine(p){
   const code = fmtCode(p.code);
   if (code) return `<span class="code">${esc(code)}</span>`;
   const cs = codesOf(p), k = cs[HOME_STORE] ? HOME_STORE : Object.keys(cs)[0];
-  if (k) return `<span class="code none">${esc(storeName(k))} kodu ${esc(cs[k])}</span>`;
+  if (k) return `<span class="code none">${/^\d{12,14}$/.test(cs[k]) ? 'Barkod' : esc(storeName(k)) + ' kodu'} ${esc(cs[k])}</span>`;
   return `<span class="code none">Kod yoxdur</span>`;
 }
 /* photo inside a card: our own pictures fill the frame; other shops' pictures sit whole on
@@ -1412,7 +1424,7 @@ function productCard(p, showCat){
   const c = catById(p.catId), m = mainPrice(p);
   return `<button class="card" data-id="${esc(p.id)}" style="--t:${tintOf(c)}">
     <span class="ph">${photoHtml(p, c)}
-      ${m && m.s != null ? `<span class="off">−${offPct(m)}%</span>` : ''}</span>
+      ${m && m.s != null ? `<span class="off">−${offPct(m)}%</span>` : ''}${isNew(p) ? '<span class="newb">Yeni</span>' : ''}</span>
     <span class="nm">${esc(p.name)}</span>
     ${priceTag(p)}
     ${codeLine(p)}
@@ -1422,7 +1434,7 @@ function productCard(p, showCat){
 function bindCards(root){
   $$('.card', root).forEach(bindCard);
 }
-function bindCard(b){ b.addEventListener('click', () => { const p = S.products.find(x => x.id === b.dataset.id); if (p) openDetail(p); }); }
+function bindCard(b){ b.addEventListener('click', () => { const p = prodById(b.dataset.id); if (p) openDetail(p); }); }
 /* draws a card list into box, keeping every card whose look has not changed: its picture
    is not loaded again, so pictures do not flicker when data arrives or more cards are added */
 function putCards(box, head, list, showCat){
@@ -1486,20 +1498,22 @@ function renderFilters(allCat, force){
   const shops = Object.keys(shopN).sort((a, b) => STORES.findIndex(s => s.id === a) - STORES.findIndex(s => s.id === b));
   if (S.shop && !shopN[S.shop]) S.shop = null;
   const all = S.shop ? allCat.filter(p => pricesOf(p)[S.shop]) : allCat;
-  const hasPath = all.some(p => pathOf(p).length), saleN = all.filter(onSale).length;
+  const hasPath = all.some(p => pathOf(p).length), saleN = all.filter(onSale).length, newN = all.filter(isNew).length;
+  if (S.newOnly && extraSig && !newN && !S.shop) S.newOnly = false;
   if (!hasPath && !saleN && shops.length < 2) { f.innerHTML = ''; return; }
   const rows = [];
   if (shops.length > 1) rows.push(`<div class="frow shops" data-key="shops" role="group" aria-label="Mağaza">
     <button class="fchip" data-shop="" aria-pressed="${!S.shop}">Bütün mağazalar <b>${allCat.length}</b></button>
     ${shops.map(k => `<button class="fchip" data-shop="${esc(k)}" aria-pressed="${S.shop === k}">${esc(storeName(k))} <b>${shopN[k]}</b></button>`).join('')}</div>`);
   for (let lvl = 0; lvl <= S.sel.length && lvl < 6; lvl++) {
-    const base = all.filter(p => inPath(p, S.sel.slice(0, lvl)) && (!S.saleOnly || onSale(p)));
+    const base = all.filter(p => inPath(p, S.sel.slice(0, lvl)) && (!S.saleOnly || onSale(p)) && (!S.newOnly || isNew(p)));
     const counts = new Map();
     for (const p of base) { const v = pathOf(p)[lvl]; if (v) counts.set(v, (counts.get(v) || 0) + 1); }
     if (!counts.size || (counts.size === 1 && !S.sel[lvl] && lvl > 0)) break;
     const opts = [...counts].sort((a, b) => collator.compare(a[0], b[0]));
-    const lead = lvl === 0 && saleN
-      ? `<button class="fchip sale" data-sale aria-pressed="${S.saleOnly}">Endirimdə <b>${all.filter(p => inPath(p, S.sel) && onSale(p)).length}</b></button>` : '';
+    const lead = lvl ? '' : (newN || S.newOnly
+      ? `<button class="fchip new" data-new aria-pressed="${S.newOnly}">Yeni <b>${all.filter(p => inPath(p, S.sel) && isNew(p)).length}</b></button>` : '') + (saleN
+      ? `<button class="fchip sale" data-sale aria-pressed="${S.saleOnly}">Endirimdə <b>${all.filter(p => inPath(p, S.sel) && onSale(p)).length}</b></button>` : '');
     rows.push(`<div class="frow ${lvl ? 'sub' : ''}" data-lvl="${lvl}" data-key="${esc(lvl + '|' + S.sel.slice(0, lvl).join('>'))}" role="group" aria-label="${lvl ? 'Alt kateqoriya' : 'Kateqoriya'}">${lead}
       <button class="fchip" data-v="" aria-pressed="${!S.sel[lvl]}">Hamısı <b>${base.length}</b></button>
       ${opts.map(([v, n]) => `<button class="fchip" data-v="${esc(v)}" aria-pressed="${S.sel[lvl] === v}">${esc(v)} <b>${n}</b></button>`).join('')}</div>`);
@@ -1527,6 +1541,7 @@ function renderFilters(allCat, force){
   f.onclick = e => {
     const b = e.target.closest('.fchip'); if (!b || !f.contains(b)) return;
     if (b.hasAttribute('data-shop')) { S.shop = b.dataset.shop || null; S.sel = []; }
+    else if (b.hasAttribute('data-new')) S.newOnly = !S.newOnly;
     else if (b.hasAttribute('data-sale')) S.saleOnly = !S.saleOnly;
     else if (b.hasAttribute('data-sale-off')) S.saleOnly = false;
     else {
@@ -1548,23 +1563,23 @@ function renderContent(){
   if (!ready()) { box.innerHTML = '<div class="loading">Yüklənir…</div>'; return; }
   if (S.route.name === 'analiz') { renderAnaliz(); return; }
   if (S.route.name === 'cat') {
-    const all = S.products.filter(p => p.catId === S.route.id);
-    meta.textContent = all.length + ' məhsul';
+    const all = allProducts().filter(p => p.catId === S.route.id);
+    meta.textContent = all.length + extraGuess(S.route.id) + ' məhsul';
     if (S.sel.length && !all.some(p => inPath(p, S.sel))) S.sel = [];
     renderFilters(all);
     if (!all.length) {
       box.innerHTML = `<div class="empty-state"><p>Bu kateqoriyada hələ məhsul yoxdur.</p>${can.edit() ? `<button class="btn" id="empty-add">${ICON.camera}Şəkil çəkib əlavə et</button>` : ''}</div>`;
       if ($('#empty-add')) $('#empty-add').onclick = () => openForm(null, {catId: S.route.id}); return;
     }
-    const list = searchProducts(S.q, S.route.id, S.sel, S.saleOnly, S.shop);
+    const list = searchProducts(S.q, S.route.id, S.sel, S.saleOnly, S.shop, S.newOnly);
     if (!list.length) {
       if (S.q.trim()) { box.innerHTML = noResults(); bindNoResults(); return; }
       box.innerHTML = '<div class="empty-state"><p>Bu seçimdə məhsul yoxdur.</p></div>'; return;
     }
-    const filtered = S.q.trim() || S.sel.length || S.saleOnly || S.shop;
+    const filtered = S.q.trim() || S.sel.length || S.saleOnly || S.shop || S.newOnly;
     putCards(box, filtered ? `<p class="meta" style="margin:0 0 10px">${list.length} məhsul</p>` : '', list); return;
   }
-  meta.textContent = `${S.cats.length} kateqoriya, ${S.products.length} məhsul`;
+  meta.textContent = `${S.cats.length} kateqoriya, ${allProducts().length + extraGuess()} məhsul`;
   if (S.q.trim()) {
     const list = searchProducts(S.q);
     if (!list.length) { box.innerHTML = noResults(); bindNoResults(); return; }
@@ -1576,13 +1591,15 @@ function renderContent(){
     return;
   }
   const odd = S.cats.length % 2 === 1;
-  box.innerHTML = `<nav class="tiles" aria-label="Kateqoriyalar">${S.cats.map((c, i) => {
-    const n = S.products.filter(p => p.catId === c.id).length;
+  const per = {}; for (const p of allProducts()) per[p.catId] = (per[p.catId] || 0) + 1;
+  box.innerHTML = `${newsRow()}<nav class="tiles" aria-label="Kateqoriyalar">${S.cats.map((c, i) => {
+    const n = (per[c.id] || 0) + extraGuess(c.id);
     return `<a class="tile ${odd && i === S.cats.length - 1 ? 'wide' : ''}" href="#c-${encodeURIComponent(c.id)}" style="--t:${tintOf(c)}">
       <span class="tile-emoji" aria-hidden="true">${esc(c.emoji || '📦')}</span>
       <span class="tile-count" aria-label="${n} məhsul">${n}</span>
       <span class="tile-name">${esc(c.name)}</span></a>`;
   }).join('')}</nav>`;
+  bindNews(box);
 }
 function noResults(){
   return `<div class="empty-state"><p>«${esc(S.q.trim())}» tapılmadı.</p>${can.edit() ? `<button class="btn" id="nr-add">${ICON.plus}Bu adla məhsul əlavə et</button>` : ''}</div>`;
@@ -1595,7 +1612,7 @@ function bindNoResults(){
   };
 }
 const live = new Set();
-function dataChanged(){ renderContent(); for (const f of live) f(); }
+function dataChanged(){ renderContent(); for (const f of live) f(); extraLater(); }
 
 /* ================= detail ================= */
 const hdReady = new Map();   // shop photo url -> sharp, trimmed copy for the detail view
@@ -1624,7 +1641,7 @@ function openDetail(p, opts = {}){
   const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Məhsul"></div></div>`);
   const sheet = node.querySelector('.sheet');
   function draw(){
-    const cur = S.products.find(x => x.id === p.id) || p, c = catById(cur.catId), code = fmtCode(cur.code);
+    const cur = prodById(p.id) || p, c = catById(cur.catId), code = fmtCode(cur.code);
     const cs = codesOf(cur), ck = cs[HOME_STORE] ? HOME_STORE : Object.keys(cs)[0], storeCode = ck ? cs[ck] : '';
     const copyVal = code ? (digits(cur.code) || cur.code) : storeCode;
     sheet.style.setProperty('--t', tintOf(c));
@@ -1638,15 +1655,16 @@ function openDetail(p, opts = {}){
       <p class="det-cat">${c ? esc(c.emoji + ' ' + c.name) : 'Kateqoriyasız'}${pathOf(cur).length ? ' › ' + pathOf(cur).map(esc).join(' › ') : ''}</p>
       <h2 class="det-name">${esc(cur.name)}</h2>
       <div class="det-price">${priceTag(cur)}</div>
-      <div class="det-code"><div><span class="lbl">${code || !storeCode ? 'Kod' : esc(storeName(ck)) + ' kodu'}</span>
+      <div class="det-code"><div><span class="lbl">${code || !storeCode ? 'Kod' : /^\d{12,14}$/.test(storeCode) ? 'Barkod' : esc(storeName(ck)) + ' kodu'}</span>
         <span class="num ${!code && storeCode ? 'sku' : ''}">${code ? esc(code) : storeCode ? esc(storeCode) : '—'}</span></div>
         ${copyVal ? `<button class="sq-btn" id="d-copy" aria-label="Kodu kopyala">${ICON.copy}</button>` : ''}</div>
       ${priceTable(cur)}
       ${can.analiz() ? `<button class="btn ghost wide hist-btn" id="d-hist">${ICON.chart}Qiymət tarixçəsi</button>` : ''}
+      ${cur.virt ? `<p class="det-by">Mağazaların siyahısından avtomatik gəlib${cur.first != null ? `, ilk dəfə ${fmtDayNo(cur.first)} görünüb` : ''}.</p>` : ''}
       ${cur.createdBy ? `<p class="det-by">Əlavə edən: ${esc(cur.createdBy)}${cur.updatedBy && cur.updatedBy !== cur.createdBy ? `, son düzəliş: ${esc(cur.updatedBy)}` : ''}</p>` : ''}
       ${can.edit() ? `<div class="det-actions">
         <button class="btn ghost" id="d-edit">${ICON.edit}Düzəlt</button>
-        ${can.del() ? `<button class="btn danger" id="d-del">${ICON.trash}Sil</button>` : ''}
+        ${can.del() ? `<button class="btn danger" id="d-del">${ICON.trash}${cur.virt ? 'Gizlət' : 'Sil'}</button>` : ''}
       </div>` : ''}`;
     /* the shop's full-size photo replaces the small one once it has loaded */
     if (cur.photoUrl && !hdReady.has(cur.photoUrl)) {
@@ -1656,24 +1674,30 @@ function openDetail(p, opts = {}){
         try { out = fitBox(big, trimBox(big), 900).toDataURL('image/jpeg', 0.9); } catch (e) {}
         hdReady.set(url, out);
         const im = $('.det-photo img', sheet);
-        if (im) { im.classList.remove('ext', 'ok', 'lowres'); im.src = out; sizeHints = false; try { sheet._photo = photoHtml(S.products.find(x => x.id === p.id) || cur, c, true); } finally { sizeHints = true; } }
+        if (im) { im.classList.remove('ext', 'ok', 'lowres'); im.src = out; sizeHints = false; try { sheet._photo = photoHtml(prodById(p.id) || cur, c, true); } finally { sizeHints = true; } }
       }, () => {});
     }
     if (oldPhoto) $('.det-photo', sheet).replaceWith(oldPhoto);
     const cp = $('#d-copy', sheet);
     if (cp) cp.onclick = async () => toast(await copyText(copyVal) ? 'Kod kopyalandı' : 'Kopyalamaq olmadı');
     const hb = $('#d-hist', sheet);
-    if (hb) hb.onclick = () => openHistory(cur, cur.id);
+    if (hb) hb.onclick = () => openHistory(cur, cur.virt ? listKeys(cur)[0] : cur.id);
     const pe = $('#d-prices-edit', sheet);
     if (pe) pe.onclick = () => swapTop(buildForm(cur, {focusPrices: true}));
     if ($('#d-edit', sheet)) $('#d-edit', sheet).onclick = () => swapTop(buildForm(cur));
     if ($('#d-del', sheet)) $('#d-del', sheet).onclick = async () => {
+      if (cur.virt) {
+        if (!await askConfirm(`«${cur.name}» siyahıdan gizlədilsin? Mağazada qalsa da, bir daha görünməyəcək.`, 'Gizlət', true)) return;
+        S.extra = S.extra.filter(x => x.id !== cur.id); hideListings([...listKeys(cur), ...(cur.also || [])]); closeTop(); toast('Gizlədildi'); return;
+      }
       if (!await askConfirm(`«${cur.name}» silinsin?`, 'Sil', true)) return;
-      bg(Store.remove('products', cur.id)); closeTop(); toast('Silindi');
+      /* the shops still list it: without this it would come back by itself as a new product */
+      productOfItem(''); const mine = [...new Set([...itemMap].filter(([, x]) => x && x.id === cur.id).map(([k]) => k).concat(kinKeys.get(cur.id) || []))];
+      hideListings(mine); bg(Store.remove('products', cur.id)); closeTop(); toast('Silindi');
     };
   }
   draw();
-  const refresh = () => { if (S.products.find(x => x.id === p.id)) draw(); };
+  const refresh = () => { if (prodById(p.id)) draw(); };
   live.add(refresh); node._onclose = () => live.delete(refresh);
   return opts.swap ? swapTop(node) : pushOverlay(node);
 }
@@ -1785,7 +1809,7 @@ function buildForm(p, prefill = {}){
     const item = {...(p || {}), name, catId: $('#f-cat', sheet).value, prices, price: home ? home.r : null,
       unit, code, photo, createdAt: (p && p.createdAt) || Date.now(), updatedAt: Date.now(),
       createdBy: (p && p.createdBy) || myEmail(), updatedBy: myEmail()};
-    delete item.id;
+    delete item.id; delete item.virt; delete item.first;
     if (seen.length) item.ph = [...(p && Array.isArray(p.ph) ? p.ph : []), ...seen].slice(-300);
     const chosen = $('#f-path', sheet).value, chosenPath = chosen ? chosen.split(' › ') : [];
     if (chosenPath.join('›') !== pathOf(p || {}).join('›') || (p && p.catId !== item.catId)) { item.path = chosenPath; item.pathManual = true; }
@@ -2154,7 +2178,7 @@ function openOwnerSettings(){
 
 /* ================= auth + data ================= */
 let unsubs = [], memberUnsub = null;
-function stopData(){ unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = []; S.got = {categories: false, products: false, settings: false}; S.synced = {categories: false, products: false, settings: false}; S.members = []; }
+function stopData(){ S.extra = []; S.twins = []; extraSig = ''; kinLinks = new Map(); kinKeys = new Map(); unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = []; S.got = {categories: false, products: false, settings: false}; S.synced = {categories: false, products: false, settings: false}; S.members = []; }
 function stopMember(){ if (memberUnsub) { try { memberUnsub(); } catch (e) {} memberUnsub = null; } }
 /* decide who this person is: the owner, someone on the list, or nobody */
 function onUser(user){
@@ -2307,7 +2331,7 @@ async function loadLive(force){
     const j = await r.json(); if (!j || !j.items || (LIVE.data && LIVE.data.at === j.at)) return;
     for (const [id, st] of Object.entries(j.stores || {})) if (!STORES.some(s => s.id === id)) STORES.push({id, name: st.name || id});
     LIVE.data = j; LIVE.idx = indexLive(j); LIVE.v++; anaKey = '';
-    dataChanged();
+    dataChanged(); loadPics();
     setTimeout(relinkShops, 4000);
   } catch (e) {}
 }
@@ -2328,12 +2352,13 @@ function liveItem(p, st){
   if (p.id.startsWith(st + '-')) { const k = p.id.slice(st.length + 1), r = L.byId.get(k) || L.bySlug.get(k); if (r) return r; }
   if (p.prices && p.prices[st]) { const r = L.bySlug.get(itemSlug(p.name)) || famFind(L, p.name); if (r) return r; }
   const bc = p.sku || cs.araz; if (bc && L.byCode.get(String(bc))) return L.byCode.get(String(bc));
+  const kin = !kinOff && kinLinks.get(p.id); if (kin && kin[st]) return L.byId.get(kin[st]) || null;
   return null;
 }
 /* today's robot prices over the saved ones; a price a person wrote after the robot's visit stays */
 const priceCache = new WeakMap();
 function pricesOf(p){
-  const c = priceCache.get(p); if (c && c.v === LIVE.v) return c.out;
+  const v = LIVE.v + kinV / 1e6, c = priceCache.get(p); if (c && c.v === v) return c.out;
   const out = basePrices(p);
   if (LIVE.idx) for (const st of Object.keys(LIVE.idx)) {
     const it = liveItem(p, st); if (!it || it.r == null) continue;
@@ -2341,7 +2366,7 @@ function pricesOf(p){
     if (cur && cur.at && cur.at > L.at) continue;
     out[st] = {r: it.r, s: it.s, at: L.at, live: true};
   }
-  priceCache.set(p, {v: LIVE.v, out});
+  priceCache.set(p, {v, out});
   return out;
 }
 
@@ -2448,6 +2473,7 @@ function productOfItem(key){
       if (p.id.startsWith('bz-')) itemMap.set('bazar:' + p.id.slice(3), p);
       for (const st of STORES.map(s => s.id)) if (p.id.startsWith(st + '-')) itemMap.set(st + ':' + p.id.slice(st.length + 1), p);
       if (p.links) for (const [st, id] of Object.entries(p.links)) if (id) itemMap.set(st + ':' + id, p);
+      if (Array.isArray(p.also)) for (const k of p.also) itemMap.set(k, p);
       if (LIVE.idx) for (const st of Object.keys(LIVE.idx)) { const it = liveItem(p, st); if (it && !itemMap.has(st + ':' + it.id)) itemMap.set(st + ':' + it.id, p); }
     }
     itemMap.delete('araz:');
@@ -2505,7 +2531,8 @@ function famSame(A, B){
   return k >= 2 && k >= Math.min(A.core.length, B.core.length) && k / Math.max(A.core.length, B.core.length) >= 0.6;
 }
 /* groups: [{name, shops: Set, pid}] -> parent index for each; the caller keeps the groups that have the same root together */
-function famJoin(groups){
+function famJoin(groups){ const g = famSteps(groups); for (;;) { const r = g.next(); if (r.done) return r.value; } }
+function* famSteps(groups){
   const parent = groups.map((_, i) => i), shops = groups.map(g => new Set(g.shops)), pid = groups.map(g => g.pid || null);
   const find = i => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
   const info = groups.map(g => { const n = norm(g.name); const w = famWeight(n); return {w, sig: famSig(n)}; });
@@ -2514,6 +2541,7 @@ function famJoin(groups){
   const order = groups.map((_, i) => i).sort((x, y) => groups[y].shops.size - groups[x].shops.size);
   for (const i of order) {
     const x = info[i]; if (x.w == null || !x.sig.core.length) continue;
+    yield;
     const near = x.w === 0 ? [buckets.get('kq')] : [-1, 0, 1].map(d => buckets.get(Math.round(x.w) + d));
     for (const list of near) if (list) for (const j of list) {
       if (j === i) continue;
@@ -3311,7 +3339,7 @@ async function openHistory(p, key){
     if (!node.isConnected) return;
     const {items, last} = timelines(months, null);
     const end = Math.min(b, last != null ? last : b);
-    const F = families(), fk = p ? (F.ofGk.get(p.id) || p.id) : key;
+    const F = families(), fk = p && p.virt ? F.of.get(key) || key : p ? (F.ofGk.get(p.id) || p.id) : key;
     const mine = [...items.values()].filter(it => famOf(F, it)[0] === fk);
     const name = p ? p.name : (F.info.get(fk) || {}).name || (mine[0] && mine[0].name) || '';
     const tg = promoPack().tag.get(fk);
@@ -3363,6 +3391,224 @@ async function openHistory(p, key){
     draw();
   });
   await draw();
+}
+
+/* ================= goods the shops have and the base does not =================
+   The robot reads far more goods than people have put into the base. What is missing is worked out here, on the phone, from the
+   robot's daily file, and shown next to the base's own products: S.extra. Nothing is written to the database for them, so the base
+   does not grow by thousands of records; the moment a person edits one it is saved and becomes an ordinary product.
+   A name that is nearly a product of the base is not shown twice: it waits in S.twins until a person says whether it is the same. */
+const NEW_DAYS = 14;
+let extraSig = '', extraBusy = false, extraTimer = 0, allOf = null;
+/* products of the base that a shop lists under a slightly different name: product id -> {shop: listing id}, so that shop's price
+   shows on the card as well; worked out again every day, not saved */
+let kinLinks = new Map(), kinKeys = new Map(), kinV = 0, kinOff = false;
+/* the base and the shops' goods together; one that has just been saved is taken from the base */
+function allProducts(){
+  if (allOf && allOf.a === S.products && allOf.b === S.extra) return allOf.list;
+  let list = S.products;
+  if (S.extra.length) { const have = new Set(S.products.map(p => p.id)); list = S.products.concat(S.extra.filter(p => !have.has(p.id))); }
+  allOf = {a: S.products, b: S.extra, list};
+  return list;
+}
+const prodById = id => S.products.find(x => x.id === id) || S.extra.find(x => x.id === id) || null;
+const isNew = p => p.first != null && todayNo() - p.first < NEW_DAYS;
+const listKeys = p => Object.entries(p.links || {}).map(([st, id]) => st + ':' + id);
+/* long work in small steps, so the screen stays quick */
+async function inSteps(gen){
+  let t = performance.now();
+  for (;;) { const r = gen.next(); if (r.done) return r.value; if (performance.now() - t > 10) { await sleep(0); t = performance.now(); } }
+}
+/* the product of the base a new name nearly repeats: the same weight, every word of the shorter name inside the longer one, and no
+   flavour that contradicts ("Eti Canga Cookie 45 q" and "Eti Canga Cookie Karamel 45 Gr") */
+function twinFinder(list){
+  const by = new Map(), key = w => w == null ? 'x' : w === 0 ? 'kq' : Math.round(w);
+  for (const p of list) { const n = norm(p.name), w = famWeight(n), sig = famSig(n); if (sig.core.length) { const k = key(w); (by.get(k) || by.set(k, []).get(k)).push({p, w, sig, fl: sig.fl ? sig.fl.split(',') : []}); } }
+  return name => {
+    const n = norm(name), w = famWeight(n), a = famSig(n); if (!a.core.length) return null;
+    const fl = a.fl ? a.fl.split(',') : []; let best = null, top = 0;
+    for (const k of w == null ? ['x'] : w === 0 ? ['kq'] : [-1, 0, 1].map(d => Math.round(w) + d)) for (const b of by.get(k) || []) {
+      if (w && Math.abs(b.w - w) > Math.max(0.6, 0.02 * Math.max(b.w, w))) continue;
+      const [s, l] = fl.length <= b.fl.length ? [fl, b.fl] : [b.fl, fl]; if (!s.every(x => l.includes(x))) continue;
+      const m = a.core.filter(x => b.sig.core.some(y => famWordEq(x, y))).length, mb = b.sig.core.filter(y => a.core.some(x => famWordEq(x, y))).length;
+      const max = Math.max(a.core.length, b.sig.core.length), min = Math.min(m, mb);
+      if (!min || (m < a.core.length && mb < b.sig.core.length) || (min < 2 && max > 1) || min / max < 0.5) continue;
+      const score = min / max - 0.1 * (l.length - s.length); if (score > top) { top = score; best = b.p; }
+    }
+    return best && {p: best, score: top};
+  };
+}
+/* Birmarket is a marketplace: several sellers list one product, so there the same words, flavours and weight are one product */
+const plainName = s => String(s).replace(/[\s,(]*by birmarket\)?\s*$/i, '').trim();
+function marketKey(name){
+  const n = norm(name), w = famWeight(n), a = famSig(n);
+  return w == null || !a.core.length ? null : 'm:' + [w, a.fl, a.core.slice().sort().join(' ')].join('|');
+}
+/* a picture from the shops: the first shop that has one */
+const PICS = {data: null, day: '', busy: false};
+const PIC_ORDER = ['araz', 'oba', 'bazar', 'tam', 'bravo', 'neptun', 'spar', 'woltm', 'birmarket'];
+function shopPic(p){
+  if (!PICS.data) return '';
+  const st = [...PIC_ORDER, ...Object.keys(p.links)].find(s => { const f = p.links[s] && PICS.data[s]; return f && f.of[p.links[s]] != null; });
+  return st ? PICS.data[st].pre + PICS.data[st].of[p.links[st]] : '';
+}
+/* Wolt gives any size asked for */
+const picSize = (url, w) => /^https:\/\/imageproxy\.wolt\.com\//.test(url) ? url + (url.includes('?') ? '&' : '?') + 'w=' + w : url;
+function putPics(){
+  let n = 0;
+  for (const p of S.extra) { const u = shopPic(p), small = u && picSize(u, 360); if (small && p.photo !== small) { p.photo = small; p.photoUrl = picSize(u, 960); n++; } }
+  return n;
+}
+async function loadPics(){
+  const day = LIVE.data ? String(LIVE.data.at).slice(0, 13) : '';
+  if (PICS.busy || !day || PICS.day === day) return;
+  PICS.busy = true;
+  try { const r = await fetch(DATA_BASE + 'prices/img.json?h=' + encodeURIComponent(day), {cache: 'default'}); if (r.ok) { PICS.data = (await r.json()).img || null; PICS.day = day; } }
+  catch (e) {} finally { PICS.busy = false; }
+  if (putPics()) dataChanged();
+}
+function extraLater(){ if (!extraTimer) extraTimer = setTimeout(() => { extraTimer = 0; buildExtra(); }, 250); }
+async function buildExtra(){
+  if (extraBusy || S.gate !== 'app' || !ready() || !S.got.settings || !LIVE.idx || !S.products.length) return;
+  const hidden = Array.isArray(S.settings.hidden) ? S.settings.hidden : [];
+  const mark = () => [LIVE.v, S.cats.map(c => c.id).join(), hidden.length, S.products.length, S.products.reduce((n, p) => n + (p.links ? Object.keys(p.links).length : 0) + (p.also ? p.also.length : 0), 0)].join('|');
+  const sig = mark(); if (sig === extraSig) return;
+  extraBusy = true;
+  try {
+    const base = S.products, live = LIVE.idx, fresh = (LIVE.data && LIVE.data.fresh) || {}, skip = new Set(hidden);
+    /* a link may have been added without the number of products changing; yesterday's name matches do not count as links */
+    kinOff = true; try { itemMapV = -1; productOfItem(''); } finally { kinOff = false; }
+    const groups = new Map(), inBase = new Map();
+    await inSteps(function*(){
+      for (const st of Object.keys(live)) for (const it of live[st].byId.values()) {
+        if (it.r == null) continue;
+        const nm = plainName(it.name), p = productOfItem(st + ':' + it.id) || productByName(nm), ean = !p && eanOf({st, id: it.id});
+        const gk = p ? p.id : ean ? 'e:' + ean : (MARKETPLACE.has(st) && marketKey(nm)) || 'n:' + itemNameKey(nm);
+        let g = groups.get(gk); if (!g) groups.set(gk, g = {pid: p ? p.id : null, name: p ? p.name : nm, shops: new Set(), its: []});
+        g.shops.add(st); g.its.push(it); if (p) inBase.set(p.id, (inBase.get(p.id) || 0) + 1);
+        yield;
+      }
+    }());
+    /* products of the base no shop lists today can still be the same goods under another name */
+    for (const p of base) if (!groups.has(p.id) && p.name) groups.set(p.id, {pid: p.id, name: p.name, shops: new Set(), its: []});
+    const all = [...groups.values()], root = await inSteps(famSteps(all)), fam = new Map();
+    all.forEach((g, i) => { (fam.get(root[i]) || fam.set(root[i], []).get(root[i])).push(g); });
+    const links = new Map(), keys = new Map(), byId = new Map(base.map(p => [p.id, p]));
+    for (const list of fam.values()) {
+      const own = list.find(g => g.pid); if (!own) continue;
+      const its = list.flatMap(g => g.its); if (!its.length) continue;
+      keys.set(own.pid, its.map(it => it.st + ':' + it.id));
+      /* a price far from the product's other prices means the name fooled us */
+      const known = own.its.length ? own.its.map(it => it.r) : Object.values(basePrices(byId.get(own.pid))).map(x => x.r).filter(x => x != null);
+      const mid = known.sort((a, b) => a - b)[known.length >> 1], o = {};
+      for (const it of its) if (!o[it.st] && (own.its.includes(it) || !(mid > 0) || (it.r / mid < 1.9 && it.r / mid > 0.52))) o[it.st] = it.id;
+      links.set(own.pid, o);
+    }
+    /* the category the shops' goods belong to: the one that holds most of the products the robot already prices */
+    const per = new Map(); for (const p of base) if (inBase.has(p.id)) per.set(p.catId, (per.get(p.catId) || 0) + 1);
+    const cat = [...per].filter(([id]) => catById(id)).sort((a, b) => b[1] - a[1])[0], catId = cat ? cat[0] : S.cats[0] && S.cats[0].id;
+    const model = pathModel(catId), twin = twinFinder(base), caps = n => n === n.toLocaleUpperCase('az');
+    const extra = [], twins = [];
+    await inSteps(function*(){
+      for (const list of fam.values()) {
+        if (list.some(g => g.pid)) continue;
+        yield;
+        const its = list.flatMap(g => g.its); if (its.some(it => skip.has(it.st + ':' + it.id))) continue;
+        const lead = list.slice().sort((x, y) => y.shops.size - x.shops.size || caps(x.name) - caps(y.name) || x.name.length - y.name.length)[0], one = lead.its[0];
+        const v = {id: (one.st + '-' + one.id).replace(/\//g, '_'), virt: true, src: one.st, name: lead.name, catId, code: '', photo: '', prices: {}, links: {}, codes: {}, unit: one.unit === 'kq' ? 'kq' : 'ed', path: [], first: null};
+        const also = [];
+        for (const it of its) { if (v.links[it.st]) { also.push(it.st + ':' + it.id); continue; } v.links[it.st] = it.id; if (it.code) v.codes[it.st] = it.code; }
+        if (also.length) v.also = also;
+        /* new in the market only when every shop that has it got it lately */
+        const days = its.map(it => (fresh[it.st] || {})[it.id]); if (days.every(d => d != null)) v.first = Math.min(...days);
+        const tw = twin(v.name); if (tw) { twins.push({v, p: tw.p, score: tw.score}); continue; }
+        extra.push(v);
+      }
+    }());
+    await inSteps(function*(){
+      for (const v of [...extra, ...twins.map(t => t.v)]) {
+        const c = model.groups.length ? classify(v, model) : null; yield;
+        if (!c) continue;
+        v.unit = c.kind; v.path = c.best ? c.best.g.path : [c.kind === 'kq' ? TOP_KG : TOP_ED];
+      }
+    }());
+    S.extra = extra; S.twins = twins.sort((a, b) => b.score - a.score || collator.compare(a.p.name, b.p.name));
+    kinLinks = links; kinKeys = keys; kinV++;
+    extraSig = sig; putPics();
+    try { localStorage.setItem('ky-extra', JSON.stringify([catId, extra.length])); } catch (e) {}
+    dataChanged();
+  } catch (e) { extraSig = sig; console.error(e); } finally { extraBusy = false; }
+  if (mark() !== extraSig) extraLater();
+  loadPics();
+}
+/* until the goods are worked out after a start, the number seen last time stands in, so it does not jump */
+function extraGuess(catId){
+  if (extraSig) return 0;
+  try { const [c, n] = JSON.parse(localStorage.getItem('ky-extra') || '[]'); return n && (catId == null || c === catId) ? n : 0; } catch (e) { return 0; }
+}
+/* a shop's product becomes a product of the base */
+function ownCopy(v){
+  const prices = {}; for (const [st, x] of Object.entries(pricesOf(v))) prices[st] = {r: x.r, s: x.s ?? null, at: x.at || Date.now()};
+  const home = prices[HOME_STORE] || prices[Object.keys(prices)[0]], now = Date.now();
+  const d = {...v, prices, price: home ? home.r : null, emb: null, embModel: null, refs: [], createdAt: now, updatedAt: now, createdBy: myEmail(), updatedBy: myEmail()};
+  delete d.id; delete d.virt; delete d.first; return d;
+}
+/* "the same product": the base's card takes over the shops' listings, so their prices show on it */
+function joinTwin(t){
+  const p = S.products.find(x => x.id === t.p.id) || t.p, links = {...(p.links || {})}, codes = codesOf(p), also = Array.isArray(p.also) ? p.also.slice() : [];
+  for (const [st, id] of Object.entries(t.v.links)) { if (!links[st] && !liveItem(p, st)) { links[st] = id; if (t.v.codes[st] && !codes[st]) codes[st] = t.v.codes[st]; } else also.push(st + ':' + id); }
+  if (t.v.also) also.push(...t.v.also);
+  const patch = {links, codes, aka: [...new Set([...(Array.isArray(p.aka) ? p.aka : []), t.v.name])].slice(-20), updatedAt: Date.now(), updatedBy: myEmail()};
+  if (also.length) patch.also = [...new Set(also)];
+  bg(Store.patch('products', p.id, patch));
+}
+/* goods the owner does not want to see: kept by listing, so they do not come back tomorrow */
+function hideListings(keys){
+  if (keys.length) saveSettings({hidden: [...new Set([...(Array.isArray(S.settings.hidden) ? S.settings.hidden : []), ...keys])].slice(-5000)});
+}
+function newsRow(){
+  const fresh = S.extra.filter(isNew).length, n = can.edit() ? S.twins.length : 0;
+  if (!fresh && !n) return '';
+  return `<div class="news">${fresh ? `<button class="news-b" data-news="new"><b>${fresh} yeni məhsul</b><span>son ${NEW_DAYS} gündə mağazalara gəlib</span></button>` : ''}
+    ${n ? `<button class="news-b" data-news="twins"><b>${n} oxşar ad</b><span>bazadakı məhsuldur, yoxsa yeni?</span></button>` : ''}</div>`;
+}
+function bindNews(box){
+  $$('[data-news]', box).forEach(b => b.onclick = () => {
+    if (b.dataset.news === 'twins') { openTwins(); return; }
+    const f = S.extra.find(isNew); if (!f) return;
+    S.wantNew = true; location.hash = '#c-' + encodeURIComponent(f.catId);
+  });
+}
+function openTwins(){
+  if (!can.edit()) return;
+  const node = el(`<div class="overlay"><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Oxşar adlar"></div></div>`);
+  const sheet = node.querySelector('.sheet');
+  let limit = 30, list = S.twins.slice();
+  const line = (p, label) => {
+    const u = UNIT_LABEL[p.unit] || 'kq', c = catById(p.catId), pr = Object.entries(pricesOf(p)).map(([st, x]) => `${esc(storeName(st))} ${fmtPrice(nowPrice(x))} ₼`).join(', ');
+    return `<div class="dup-it"><span class="dup-ph">${p.photo || p.photoUrl ? `<img src="${esc(p.photo || p.photoUrl)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : `<i>${esc(c ? c.emoji : '📦')}</i>`}</span>
+      <span class="dup-tx"><em class="dup-keep ${label ? 'shop' : ''}">${label ? 'Mağazada' : 'Bazada'}</em><b>${esc(p.name)}</b><span>${pr ? pr + ' / ' + u : 'Qiymət yoxdur'}</span></span></div>`;
+  };
+  const draw = () => {
+    const top = sheet.scrollTop;
+    sheet.innerHTML = `<div class="grab"></div><div class="sheet-bar"><h2>Oxşar adlar</h2><button class="icon-btn" data-close aria-label="Bağla">${ICON.close}</button></div>`
+      + (list.length ? `<p class="store-state">Mağazadakı məhsulun adı bazadakına çox oxşayır. <b>Eynidir</b>: mağazanın qiyməti bazadakı karta bağlanır. <b>Fərqlidir</b>: ayrıca yeni məhsul kimi əlavə olunur.</p>
+        <div class="dup-top"><span>${list.length} cüt qalıb</span></div>
+        <div class="dup-list">${list.slice(0, limit).map(t => `<div class="dup-card" data-k="${esc(t.v.id)}">${line(t.p)}${line(t.v, true)}
+          <div class="dup-acts"><button class="btn ghost" data-act="no">Fərqlidir</button><button class="btn" data-act="yes">Eynidir</button></div></div>`).join('')}</div>
+        ${list.length > limit ? `<button class="btn ghost wide" id="tw-more">Daha çox göstər (${list.length - limit} qalıb)</button>` : ''}`
+      : '<div class="empty-state"><p>Yoxlanası oxşar ad qalmayıb.</p></div>');
+    sheet.scrollTop = top;
+  };
+  sheet.addEventListener('click', e => {
+    if (e.target.closest('#tw-more')) { limit += 30; draw(); return; }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const card = b.closest('.dup-card'), t = list.find(x => x.v.id === card.dataset.k); if (!t) return;
+    if (b.dataset.act === 'yes') { joinTwin(t); toast('Bazadakı karta bağlandı'); }
+    else { bg(Store.put('products', t.v.id, ownCopy(t.v))); toast('Yeni məhsul kimi əlavə olundu'); }
+    list = list.filter(x => x !== t); S.twins = S.twins.filter(x => x !== t); draw();
+  });
+  draw(); pushOverlay(node);
 }
 
 /* ---------- one product listed twice: the same item imported from two shops ---------- */
